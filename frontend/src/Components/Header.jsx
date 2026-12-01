@@ -171,7 +171,7 @@ const Header = () => {
                                   to="/CyberLegelSupport"
                                   className="option-btn"
                                 >
-                                  <p>Cyberlegal Support</p>
+                                  <p>Cyber Legal Support</p>
                                 </Link>
                                 <Link
                                   to="/CyberSecurityTraining"
@@ -217,7 +217,7 @@ const Header = () => {
                                   to="/EmailSecurity"
                                   className="option-btn"
                                 >
-                                  <p>Email Security Proactive</p>
+                                  <p>Email Security</p>
                                 </Link>
                               </div>
                             )}
@@ -321,7 +321,7 @@ const Header = () => {
                       className="option-mobile-btn"
                       onClick={toggleMenu}
                     >
-                      <p>Cyberlegal Support</p>
+                      <p>Cyber Legal Support</p>
                     </Link>
                     <Link
                       to="/CyberSecurityTraining"
@@ -385,7 +385,7 @@ const Header = () => {
                       <p>Next-Gen Firewall</p>
                     </Link>
                     <Link to="/EmailSecurity" className="option-mobile-btn">
-                      <p>Email Security Proactive</p>
+                      <p>Email Security</p>
                     </Link>
                   </div>
                   <div

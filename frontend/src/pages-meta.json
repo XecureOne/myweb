@@ -1,0 +1,54 @@
+{
+  "site": "https://xecureone.com",
+  "defaultImage": "/og-image.png",
+  "pages": {
+    "/": {
+      "title": "XecureOne | Cybersecurity testing, products and training",
+      "description": "XecureOne helps businesses find and fix security weaknesses: penetration testing, secure code review, compliance readiness and hands-on cybersecurity training."
+    },
+    "/about": {
+      "title": "About XecureOne | Cybersecurity company in India",
+      "description": "Who we are at XecureOne: certified security testers helping businesses protect their data, meet compliance requirements and grow safely."
+    },
+    "/contact": {
+      "title": "Contact XecureOne | Book a free security consultation",
+      "description": "Talk to XecureOne about penetration testing, compliance or security training. Send us a message or book a free consultation."
+    },
+    "/PenTesting": {
+      "title": "Penetration Testing (VAPT) | XecureOne",
+      "description": "Web, mobile, API, network and wireless penetration testing by certified testers (CEH, OSCP), with clear reports and fix guidance."
+    },
+    "/SecureCodeReview": {
+      "title": "Secure Code Review | XecureOne",
+      "description": "Manual and automated review of your application code for OWASP Top 10 flaws and beyond, with practical fixes your developers can apply."
+    },
+    "/CyberSecurityTraining": {
+      "title": "Cybersecurity Training | XecureOne",
+      "description": "Phishing simulations, awareness workshops and compliance training tailored to your team and your business risks."
+    },
+    "/EndpointSecurity": {
+      "title": "Endpoint Security | XecureOne",
+      "description": "Protection for laptops, phones and servers: real-time threat detection, EDR, device control and encryption."
+    },
+    "/NextGenerationFirewall": {
+      "title": "Next-Generation Firewall | XecureOne",
+      "description": "Next-generation firewall setup and management with intrusion prevention, application control and VPN support."
+    },
+    "/EmailSecurity": {
+      "title": "Email Security | XecureOne",
+      "description": "Protection against phishing, spam and email-borne attacks, integrated with your existing email platform."
+    },
+    "/MalwareAnalysis": {
+      "title": "Malware Analysis | XecureOne",
+      "description": "Identify, analyse and contain malicious software with signature, behavioural and sandbox analysis."
+    },
+    "/CyberLegelSupport": {
+      "title": "Cyber Legal Support | XecureOne",
+      "description": "Guidance on data privacy compliance, incident reporting and breach notification under Indian and international cyber law."
+    },
+    "/ThreatIntelligence": {
+      "title": "Threat Intelligence | XecureOne",
+      "description": "Threat intelligence that helps you anticipate attacker tactics and act before an incident."
+    }
+  }
+}

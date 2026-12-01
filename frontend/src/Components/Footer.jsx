@@ -101,7 +101,7 @@ function Footer() {
                       style={{ textDecoration: "none" }}
                       className="f-service-link"
                     >
-                      Cyberlegal Support
+                      Cyber Legal Support
                     </Link>
                     <Link
                       to="/CyberSecurityTraining"
@@ -143,7 +143,7 @@ function Footer() {
                       style={{ textDecoration: "none" }}
                       className="f-service-link"
                     >
-                      Email Security Proactive
+                      Email Security
                     </Link>
                     <Link
                       to="/PenTesting"
@@ -191,7 +191,7 @@ function Footer() {
               </div>
               <div className="get-in-touch">
                 <p>
-                  Have anything on mind to discuss? We are these to help you!
+                  Have something on your mind? We are here to help.
                 </p>
                 <div
                   className="get-intouch-button"

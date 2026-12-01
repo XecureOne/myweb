@@ -55,7 +55,7 @@ const testimonials = [
       "At YoursTutor, protecting student data was a challenge—until XecureOne stepped in. They uncovered hidden flaws, fixed them thoroughly, and now our student information is completely secure. Their quick support lets us focus on teaching without worry. — YoursTutor Team",
   },
   {
-    name: "Assistinfotech",
+    name: "Assist Infotech",
     // title: "Network Admin",
     feedback:
       "At Assist Infotech, protecting sensitive insurance data is crucial. XecureOne fixed vulnerabilities and secured all assets. With their constant support, quick response, and clear guidance, we now focus on business confidently, knowing our data and reputation are safe. — Team Assist Infotech",
@@ -200,7 +200,7 @@ function HomePage() {
             <div className="content">
               <h1>
                 Secure Your Business, <br></br>
-                <span>SafeGuard What Matters Most.</span>
+                <span>Safeguard What Matters Most.</span>
               </h1>
               <p>
                 XecureOne delivers personalized cybersecurity solutions crafted
@@ -247,7 +247,7 @@ function HomePage() {
 
                 <div className="heading-tag">
                   <h2>
-                    SafeGuard Today,<br></br>
+                    Safeguard Today,<br></br>
                     <span>Strengthen Tomorrow</span>
                   </h2>
                 </div>
@@ -972,7 +972,7 @@ function HomePage() {
 
           <div className="hp-sixth-section our-partner">
             <div className="title-tag blue-tag partner-tag">
-              <p>Our Partner.</p>
+              <p>Our Partners</p>
             </div>
             <div className="partner-box-container">
               <div className="partner-box-all scroll-animation">

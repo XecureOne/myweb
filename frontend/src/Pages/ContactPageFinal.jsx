@@ -1,9 +1,9 @@
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "../Styles/ContactPageFinal.css";
 import { gsap } from "gsap";
-// import axios from "axios";
-import API from "../Admin/api/api";
+import { sendLead, LeadError, LEADS_EMAIL } from "../lib/leads";
+import Turnstile from "../Components/Turnstile";
 import { VscArrowCircleUp } from "react-icons/vsc";
 import GetSecured from "../Components/GetSecured";
 import Footer from "../Components/Footer";
@@ -32,31 +32,26 @@ function ContactPageFinal() {
       [name]: value,
     }));
   };
+  const [website, setWebsite] = useState(""); // hidden field: only bots fill it in
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const onToken = useCallback((t) => setTurnstileToken(t), []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
     try {
-      const res = await API.post("/message/post", formData);
-
-      if (res.status === 200) {
-        toast.success("Form submitted successfully!");
-        setFormData({
-          name: "",
-          email: "",
-          location: "",
-          companyType: "",
-          message: "",
+      const { companyType, ...rest } = formData;
+      const result = await sendLead("contact", { ...rest, company: companyType, website }, turnstileToken);
+      if (result === "sent") {
+        toast.success("Thanks! We'll get back to you within one working day.");
+      } else {
+        toast.info(`Your email app has opened with your message. Press send, or write to ${LEADS_EMAIL}.`, {
+          autoClose: 8000,
         });
-      } else if (res.status === 207) {
-        toast.error("Failed to Submit try after some times");
       }
+      setFormData({ name: "", email: "", location: "", companyType: "", message: "" });
     } catch (err) {
-      console.error("Submit error:", err);
-      toast.error(
-        "Something went wrong: " +
-          (err.response?.data?.error || "unknown error")
-      );
+      toast.error(err instanceof LeadError ? err.message : "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -204,6 +199,14 @@ function ContactPageFinal() {
                     />
                   </label>
 
+                  {/* Bot trap: hidden from people and screen readers; bots that fill it in are ignored. */}
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <label>
+                      Leave this empty
+                      <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </div>
+                  <Turnstile onToken={onToken} />
                   <button type="submit" disabled={loading}>
                     {loading ? "Submitting..." : "Submit Now"}
                   </button>

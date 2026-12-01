@@ -1,0 +1,89 @@
+name: Site
+
+# Pull requests: build and test. Merges to main: build and publish to GitHub Pages (the gh-pages branch,
+# which is what xecureone.com serves). No more deploying from a laptop.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Leads Worker tests
+        working-directory: worker
+        run: npm test
+
+      - name: Install
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Known vulnerabilities in site packages
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build
+        working-directory: frontend
+        env:
+          VITE_LEADS_ENDPOINT: ${{ vars.VITE_LEADS_ENDPOINT }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+        run: npm run build
+
+      - name: Check every page and the sitemap were written
+        working-directory: frontend/dist
+        run: |
+          test -f CNAME && test -f 404.html && test -f sitemap.xml && test -f robots.txt
+          for p in about contact PenTesting SecureCodeReview CyberSecurityTraining; do
+            grep -q '<link rel="canonical"' "$p/index.html" || { echo "missing $p"; exit 1; }
+          done
+          ! grep -rqE "localhost:[0-9]+" --include=*.js --include=*.html .   # the old site sent its forms to localhost:5000
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: frontend/dist
+          retention-days: 7
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the built site to the gh-pages branch
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+          find pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a site/. pages/
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to publish"; exit 0; fi
+          git commit -m "Deploy ${GITHUB_SHA::7}"
+          git push origin gh-pages

@@ -1,6 +1,5 @@
 import { Routes, Route } from "react-router-dom";
 import WebsiteRouter from "./WebsiteRouter";
-import AppAdmin from "./Admin/AppAdmin";
 import { ToastContainer } from "react-toastify";
 
 function App() {
@@ -8,7 +7,6 @@ function App() {
     <>
       <Routes>
         <Route path="/*" element={<WebsiteRouter />} />
-        <Route path="/admin/*" element={<AppAdmin />} />
       </Routes>
       <ToastContainer
         position="top-center"

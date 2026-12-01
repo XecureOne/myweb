@@ -1,10 +1,11 @@
 import React from "react";
 import "../Styles/GetSecured.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { RxCross2 } from "react-icons/rx";
 import DatePicker from "react-datepicker";
 import gsap from "gsap";
-import API from "../Admin/api/api";
+import { sendLead, LeadError, LEADS_EMAIL } from "../lib/leads";
+import Turnstile from "./Turnstile";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import { toast } from "react-toastify";
@@ -44,50 +45,47 @@ function GetSecured() {
   const [otherPurpose, setOtherPurpose] = useState("");
   const [dateTime, setDateTime] = useState(new Date());
 
+  const [website, setWebsite] = useState(""); // hidden field: only bots fill it in
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const onToken = useCallback((t) => setTurnstileToken(t), []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const finalPurpose = purpose === "other" ? otherPurpose : purpose;
-
     if (!finalPurpose || !dateTime) {
       toast.warning("Please complete all required fields");
       return;
     }
-    const formattedDate = dateTime.toISOString().split("T")[0];
-    const formattedTime = dateTime.toTimeString().split(" ")[0].slice(0, 5); // HH:mm
+    // The visitor's own local time, with their time zone, so nobody has to convert.
+    // (dateStyle can't be combined with timeZoneName, so the zone is added separately.)
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const when = `${dateTime.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} ${zone}`.trim();
+    const label = purposeOptions.find((o) => o.value === finalPurpose)?.label || finalPurpose;
 
-    const payload = {
-      name,
-      email,
-      purpose: finalPurpose,
-      date: formattedDate,
-      time: formattedTime,
-      message,
-    };
     setLoading(true);
     try {
-      // const response = await fetch("http://localhost:5000/api/bookings", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(payload),
-      // });
-      const response=await API.post("/bookings", payload);
-      // const data = await response.json();
-      // const data=await response.message;
-      // if (response.ok) {
-        toast.success("Appointment submitted successfully!");
-        setName("");
-        setEmail("");
-        setPurpose("");
-        setOtherPurpose("");
-        setDateTime(null);
-        setMessage("");
-      // } else {
-        // alert(" Submission failed: " + (data.error || "Try again later"));
-      // }
+      const result = await sendLead(
+        "booking",
+        { name, email, purpose: label, when, message, website },
+        turnstileToken
+      );
+      if (result === "sent") {
+        toast.success("Thanks! We'll confirm your consultation by email.");
+      } else {
+        toast.info(`Your email app has opened with the details. Press send, or write to ${LEADS_EMAIL}.`, {
+          autoClose: 8000,
+        });
+      }
+      setName("");
+      setEmail("");
+      setPurpose("");
+      setOtherPurpose("");
+      setDateTime(new Date());
+      setMessage("");
+      closePopUp();
     } catch (error) {
-      console.error("Submission error:", error);
-      toast.error(" Something went wrong. Try again.");
+      toast.error(error instanceof LeadError ? error.message : "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -116,7 +114,7 @@ function GetSecured() {
               — fast, reliable, and trusted
             </p>
             <button className="bookconsult-button" onClick={openPopUp}>
-              Book a Consultaion
+              Book a Consultation
             </button>
           </div>
         </div>
@@ -218,6 +216,14 @@ function GetSecured() {
                       onChange={(e) => setMessage(e.target.value)}
                     />
                   </div>
+                  {/* Bot trap: hidden from people and screen readers; bots that fill it in are ignored. */}
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <label>
+                      Leave this empty
+                      <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </div>
+                  <Turnstile onToken={onToken} />
                   <button
                     type="submit"
                     className="submit-btn"
