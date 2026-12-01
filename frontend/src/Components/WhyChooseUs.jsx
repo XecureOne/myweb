@@ -1,16 +1,11 @@
-import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
 import "../Styles/Whychoose.css";
-import { collectMotionValues, color } from "framer-motion";
 
-gsap.registerPlugin(ScrollTrigger);
 
 function WhyChooseUs() {
   const sectionRef = useRef();
   const headingRef = useRef();
   const subHeadingRef = useRef();
-  const linesRef = useRef([]);
   return (
     <div>
       <div className="why-choose-us" ref={sectionRef}>

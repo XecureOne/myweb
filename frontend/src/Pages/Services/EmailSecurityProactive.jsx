@@ -1,11 +1,7 @@
 import React from "react";
+import "../../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../../Styles/ServicePageNew.css";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
 import GetSecured from "../../Components/GetSecured";
-import Footer from "../../Components/Footer";
-import Transition from "../Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useNavigate } from "react-router-dom";
 import img1 from "../../assets/ServicePage/compliance.png";
 import img2 from "../../assets/ServicePage/preparedness.png";
@@ -16,145 +12,133 @@ import img6 from "../../assets/ServicePage/review.png";
 
 const benefits = [
   {
-    title: "Hardens Applications Before Deployment",
+    title: "Phishing & Spoofing Protection",
     img: img1,
-    description: `Detects coding flaws, insecure configurations, and architectural weaknesses early.`,
+    description: `Detect and block phishing emails, domain spoofing, and executive impersonation using real-time link analysis and email header validation.`,
   },
   {
-    title: "Supports DevSecOps Integration",
+    title: "Malware & Ransomware Filtering",
     img: img2,
-    description: `Embed security directly into your CI/CD pipelines and developer workflows.`,
+    description: `Analyze attachments and embedded URLs with sandboxing and signatureless threat detection to prevent ransomware delivery.`,
   },
   {
-    title: "Reduces Time to Market",
+    title: "Authentication Enforcement",
     img: img3,
-    description: `Minimize late-stage rework and release delays caused by vulnerabilities.`,
+    description: `Deploy DMARC, SPF, and DKIM to ensure only verified senders reach your inbox—minimizing spoofing and domain misuse.`,
   },
   {
-    title: "Protects Sensitive Data",
+    title: "Data Loss Prevention (DLP)",
     img: img4,
-    description: `Ensures secure handling of passwords, tokens, encryption, and personal data.`,
+    description: `Automatically scan outbound emails for sensitive content, encrypt messages, or block them entirely to prevent accidental or malicious leaks.`,
   },
   {
-    title: "Boosts Client Confidence",
+    title: "Real-Time Threat Analysis",
     img: img5,
-    description: `Code reviewed by certified professionals becomes a value-add for your customers.`,
+    description: `Leverage machine learning and up-to-date threat intel to detect emerging email-borne threats even in zero-day formats.`,
   },
   {
-    title: "Improves Overall Code Quality",
+    title: "User Awareness Integration",
     img: img6,
-    description: `Enforces clean, efficient, and consistent coding standards.`,
+    description: `Integrate user-focused defense with phishing simulations and interactive training to build a vigilant workforce.`,
   },
 ];
 
 const needs = [
   {
-    title: "Code is the New Battlefield",
-    description: `Attackers target APIs, microservices, and SaaS platforms directly. `,
+    title: "Email as the Primary Attack Vector",
+    description: `Email is the most common delivery method for phishing, malware, and ransomware 
+attacks. `,
   },
   {
-    title: "Rapid Development Cycles",
-    description: `Agile releases often trade off security for speed.`,
+    title: "The Starting Point for Most Cyberattacks",
+    description: `Nearly 90% of cyberattacks begin with a deceptive or malicious email.`,
   },
   {
-    title: "Insecure Third-Party Components ",
-    description: `Open-source and commercial libraries may contain exploitable bugs.`,
+    title: "Regulatory Compliance Requirements",
+    description: `Compliance regulations like GDPR, HIPAA, and ISO 27001 require organizations to 
+protect communication channels.`,
   },
   {
-    title: "Cloud-Native Complexity ",
-    description: `Misconfigured cloud functions or insecure IAM policies can be fatal.`,
+    title: "Human Error Vulnerabilities",
+    description: `Human error remains a major risk factor—users unknowingly click on malicious links 
+or share confidential data. `,
   },
   {
-    title: "Talent Gap in Secure Coding",
-    description: `Developers aren’t always trained in secure development practices.`,
-  },
-  {
-    title: "Growing Legal Liabilities",
-    description: `Insecure apps can result in regulatory fines, lawsuits, and class actions. `,
-  },
-  {
-    title: "Rising Cost of Breaches",
-    description: `Post-exploit remediation is exponentially more expensive than pre-launch review. `,
-  },
-  {
-    title: "Application Security is a Differentiator ",
-    description: `Customers are increasingly demanding proof of code security.`,
+    title: "Limits of Traditional Spam Filters",
+    description: `Traditional spam filters are not sufficient to stop modern, targeted threats like BEC or 
+spear phishing.`,
   },
 ];
 const steps = [
   {
-    title: "Engagement Kickoff and Code Scope Definition ",
-    description: `Identify codebases, frameworks, sensitive modules, and third-party integrations.`,
+    title: "Assessment & Integration",
+    description: `Review current email infrastructure (cloud or on-prem), 
+user behaviors, and vulnerabilities. Deploy secure email gateways and configure 
+policies tailored to your threat profile.`,
   },
   {
-    title: "Automated Static Code Analysis",
-    description: `Scan for known flaws, outdated libraries, and bad coding patterns.`,
+    title: "Authentication Configuration",
+    description: ` Set up SPF, DKIM, and DMARC protocols to validate 
+sender identity and block spoofed emails.`,
   },
   {
-    title: " Manual Secure Code Audit",
-    description: `Expert analysis of business logic, data validation, authentication, and authorization.`,
+    title: "Threat Filtering & DLP Rules",
+    description: `Apply multi-engine filtering, sandboxing, and AI
+driven detection to quarantine threats. Enforce DLP policies to monitor outbound 
+traffic.`,
   },
   {
-    title: "Detailed Reporting and Severity Tagging ",
-    description: `Comprehensive vulnerability list with OWASP, CVSS scores, and remediation 
-guidance.`,
+    title: "User Awareness Simulation",
+    description: `Run regular phishing simulation campaigns and 
+interactive training to build employee awareness and responsiveness. `,
   },
   {
-    title: "Secure Dev Collaboration and Closure ",
-    description: `Consult with developers to explain findings, implement fixes, and improve practices.`,
+    title: "Reporting & Refinement ",
+    description: `Generate real-time dashboards and scheduled reports to 
+track threats, fine-tune rules, and ensure continued compliance and performance. `,
   },
 ];
 
 const reasons = [
   {
-    title: " Hybrid Audit Methodology ",
-    description: ` Automated tools combined with expert manual inspection.`,
+    title: "Advanced Multi-Layered Filtering",
+    description: `Employs advanced multi-layered filtering with machine learning and threat 
+intelligence correlation. `,
   },
   {
-    title: "Language and Platform Agnosticism",
-    description: `Support for over 25+ languages and frameworks. `,
+    title: "Seamless Platform Integration",
+    description: `Seamlessly integrates with major platforms like Microsoft 365, Google Workspace, 
+and hybrid email environments.`,
   },
   {
-    title: "OWASP + SANS Alignment ",
-    description: `Our findings are mapped to globally accepted standards.`,
+    title: "Holistic 360° Email Security",
+    description: ` Balances technical defenses with human-centric training for a 360° approach to email 
+security. `,
   },
   {
-    title: "Dev-Friendly Reports ",
-    description: `Actionable, easy-to-follow reports tailored for developer consumption.`,
+    title: "Detection of Sophisticated Threats",
+    description: `Detects sophisticated BEC, spear phishing, and account takeover attempts through 
+behavior and intent analysis.`,
   },
   {
-    title: "CI/CD Friendly Integrations ",
-    description: `Seamless into GitLab, Jenkins, Bitbucket, and more.`,
+    title: "Comprehensive Reporting & Visibility",
+    description: `Offers rich reporting, message tracing, and threat intelligence feeds for SOC visibility 
+and auditing.`,
   },
   {
-    title: "End-to-End Security Partner ",
-    description: `We support you from discovery through resolution and verification. 
+    title: "Scalable, High-Performance Protection ",
+    description: `Chosen by both global enterprises and fast-growing businesses for scalable, high
+performance email protection. 
 `,
   },
 ];
 
-// gsap.registerPlugin(CustomEase);
-gsap.registerPlugin(ScrollTrigger);
 
-function SecurecodeReview() {
+function EmailSecurityProactive() {
   const navigate = useNavigate();
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
-
   return (
     <div>
       <div className="content-endpoint-service">
-        <div className="about-page-fixed"></div>
         <div className="servicepage-overall-container">
           <div className="ap-first-section sp-first-section ">
             <div className="pages-circle">
@@ -179,27 +163,26 @@ function SecurecodeReview() {
             </div>
             <div className="content">
               <button className="service-title-tag about-title-tag">
-                About Secure Code Review
+                About Email Service
               </button>
               <h1>
-                Secure Code Review
+                Email Security
                 <br />
-                <span>Let`s Secure Deep!</span>
+                <span>Your First Line of Defense Starts Here </span>
               </h1>
               <p>
-                XecureOne is your trusted cybersecurity partner — ideal for
-                businesses seeking top-tier protection without an in-house
-                security team. We specialize in safeguarding your digital
-                landscape with cutting-edge solutions.{" "}
+                Email is not just a communication tool—it's one of the most
+                targeted attack surfaces in modern enterprises. At XecureOne,
+                our multi-layered email security platform safeguards your
+                organization against phishing, malware, spoofing, and business
+                email compromise (BEC). We deploy intelligent threat filtering,
+                robust authentication protocols, and user training to secure
+                email end-to-end—keeping your people and data protected at all
+                times.
               </p>
             </div>
             <div className="btn">
-              <div
-                className="let-connect-btn"
-                onClick={() => navigate("/contact")}
-              >
-                Let's Connect
-              </div>
+              <div className="let-connect-btn" onClick={() => navigate("/contact")}>Let's Connect</div>
             </div>
           </div>
 
@@ -214,20 +197,20 @@ function SecurecodeReview() {
               </div>
               <div className="aboutservice-content">
                 <h3 className="sub-heading">
-                  What is <span>Secure code review</span>
+                  What is <span>Email security?</span>
                 </h3>
                 <div className="para-content">
                   <p>
-                    Secure code review is the process of examining application
-                    source code to identify security flaws before deployment. It
-                    helps find vulnerabilities like SQL injection, XSS, insecure
-                    authentication, and poor encryption practices. Reviews can
-                    be manual (done by security experts) or automated (using
-                    scanning tools). The process ensures code follows secure
-                    coding standards and best practices. It is often done during
-                    the development lifecycle to fix issues early. The goal is
-                    to prevent security breaches by ensuring the code is robust
-                    and safe.
+                    Email security is the practice of protecting email accounts,
+                    communications, and data from cyber threats. It involves
+                    measures to prevent phishing, spam, malware, and
+                    unauthorized access. Techniques include spam filters,
+                    encryption, multi-factor authentication, and email
+                    authentication protocols like SPF, DKIM, and DMARC. It helps
+                    ensure the confidentiality, integrity, and authenticity of
+                    email messages. Email security also protects organizations
+                    from data breaches and financial fraud. Its goal is to keep
+                    email a safe and trusted communication channel.
                   </p>
                 </div>
               </div>
@@ -238,7 +221,7 @@ function SecurecodeReview() {
             <div className="sp-circle-bg-3"></div>
             <div className="sp-circle-bg-4"></div>
             <h2>
-              Benefits Of <span>Secure Code Review</span>
+              Benefits Of <span>Email Security</span>
             </h2>
             <div className="benefits-container">
               {benefits.map((benefit, index) => (
@@ -257,8 +240,10 @@ function SecurecodeReview() {
           <div className="emn-section">
             <div className="heading">
               <h2>
-                Determining The Need For Our <span>Secure Code Review</span>
+                Determining The Need For Our{" "}
+                <span>Email Services</span>
               </h2>
+ 
             </div>
 
             <div className="emn-grid">
@@ -275,7 +260,7 @@ function SecurecodeReview() {
           <div className="five-step-section">
             <div className="five-step-title">
               <p>5-Step Process for</p>
-              <h2>Secure Code Review</h2>
+              <h2>Effective Email Security</h2>
             </div>
             <div className="five-step-container">
               {steps.map((step, idx) => (
@@ -314,9 +299,7 @@ function SecurecodeReview() {
           <div className="sp-circle-bg-6"></div>
 
           <div className="why-us-section">
-            <h2 className="why-us-title">
-              Why XecureOne Excels at Code Review ?
-            </h2>
+            <h2 className="why-us-title">Why XecureOne’s Email Security is Best  ?</h2>
             <div className="why-us-grid">
               {reasons.map((reason, idx) => (
                 <div className="why-us-card" key={idx}>
@@ -332,12 +315,9 @@ function SecurecodeReview() {
 
           <GetSecured />
         </div>
-        <div className="last-section footer">
-          <Footer />
-        </div>
       </div>
     </div>
   );
 }
 
-export default Transition(SecurecodeReview);
+export default EmailSecurityProactive;

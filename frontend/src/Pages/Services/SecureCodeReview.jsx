@@ -1,11 +1,7 @@
 import React from "react";
+import "../../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../../Styles/ServicePageNew.css";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
 import GetSecured from "../../Components/GetSecured";
-import Footer from "../../Components/Footer";
-import Transition from "../Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useNavigate } from "react-router-dom";
 import img1 from "../../assets/ServicePage/compliance.png";
 import img2 from "../../assets/ServicePage/preparedness.png";
@@ -16,153 +12,130 @@ import img6 from "../../assets/ServicePage/review.png";
 
 const benefits = [
   {
-    title: "Early Threat Detection",
+    title: "Hardens Applications Before Deployment",
     img: img1,
-    description: `Spot advanced, fast-moving threats across your environment before they exploit vulnerabilities—minimizing exposure.`,
+    description: `Detects coding flaws, insecure configurations, and architectural weaknesses early.`,
   },
   {
-    title: "Informed Decision-Making",
+    title: "Supports DevSecOps Integration",
     img: img2,
-    description: `Equip your security team with contextual threat data to drive precise, prioritized, and timely actions.`,
+    description: `Embed security directly into your CI/CD pipelines and developer workflows.`,
   },
   {
-    title: "Customized Threat Feeds",
+    title: "Reduces Time to Market",
     img: img3,
-    description: `Receive real-time, industry-specific intelligence tailored to your sector, geography, and threat profile.`,
+    description: `Minimize late-stage rework and release delays caused by vulnerabilities.`,
   },
   {
-    title: "Faster Incident Response",
+    title: "Protects Sensitive Data",
     img: img4,
-    description: `Identify and react to IOCs with speed, reducing dwell time and limiting potential breach impact.`,
+    description: `Ensures secure handling of passwords, tokens, encryption, and personal data.`,
   },
   {
-    title: "Threat Hunting Support",
+    title: "Boosts Client Confidence",
     img: img5,
-    description: `Empower internal SOCs or MSSPs with enriched intel on attacker TTPs to proactively search and eliminate threats.`,
+    description: `Code reviewed by certified professionals becomes a value-add for your customers.`,
   },
   {
-    title: "Improved Risk Management",
+    title: "Improves Overall Code Quality",
     img: img6,
-    description: `Focus resources on the most probable and impactful risks using actionable intelligence insights.`,
+    description: `Enforces clean, efficient, and consistent coding standards.`,
   },
 ];
 
 const needs = [
   {
-    title: "Evolving Threat Landscape",
-    description: `Increasingly sophisticated threat actors require constant monitoring and 
-evolving defense mechanisms. 
-`,
+    title: "Code is the New Battlefield",
+    description: `Attackers target APIs, microservices, and SaaS platforms directly. `,
   },
   {
-    title: "Data Without Context",
-    description: `Lack of context in raw security data hinders accurate response. `,
+    title: "Rapid Development Cycles",
+    description: `Agile releases often trade off security for speed.`,
   },
   {
-    title: "Proactive Over Reactive",
-    description: `Organizations must shift from reactive to proactive cybersecurity 
-strategies.`,
+    title: "Insecure Third-Party Components ",
+    description: `Open-source and commercial libraries may contain exploitable bugs.`,
   },
   {
-    title: "Reducing Alert Fatigue",
-    description: `High false positives lead to alert fatigue and missed real threats. `,
+    title: "Cloud-Native Complexity ",
+    description: `Misconfigured cloud functions or insecure IAM policies can be fatal.`,
   },
   {
-    title: "Adapting to Change",
-    description: `Rapidly changing digital infrastructure and attack vectors demand 
-dynamic intel. `,
+    title: "Talent Gap in Secure Coding",
+    description: `Developers aren’t always trained in secure development practices.`,
   },
   {
-    title: "Compliance-Driven Visibility",
-    description: `Regulatory compliance increasingly mandates threat visibility and 
-reporting. `,
+    title: "Growing Legal Liabilities",
+    description: `Insecure apps can result in regulatory fines, lawsuits, and class actions. `,
+  },
+  {
+    title: "Rising Cost of Breaches",
+    description: `Post-exploit remediation is exponentially more expensive than pre-launch review. `,
+  },
+  {
+    title: "Application Security is a Differentiator ",
+    description: `Customers are increasingly demanding proof of code security.`,
   },
 ];
 const steps = [
   {
-    title: "Threat Landscape Assessment",
-    description: ` Analyze external and internal risk 
-factors unique to your sector, region, and threat exposure. `,
+    title: "Engagement Kickoff and Code Scope Definition ",
+    description: `Identify codebases, frameworks, sensitive modules, and third-party integrations.`,
   },
   {
-    title: "Data Collection & Aggregation",
-    description: ` Aggregate IOCs, TTPs, and data from 
-OSINT, dark web, honeypots, and partner feeds. `,
+    title: "Automated Static Code Analysis",
+    description: `Scan for known flaws, outdated libraries, and bad coding patterns.`,
   },
   {
-    title: "Analysis & Correlation",
-    description: `Enrich and cross-reference threat data using 
-machine learning and expert threat analysts. `,
+    title: " Manual Secure Code Audit",
+    description: `Expert analysis of business logic, data validation, authentication, and authorization.`,
   },
   {
-    title: "Alerting & Integration",
-    description: `Distribute relevant threat alerts and integrate 
-with SIEM, SOAR, and other security platforms. `,
+    title: "Detailed Reporting and Severity Tagging ",
+    description: `Comprehensive vulnerability list with OWASP, CVSS scores, and remediation 
+guidance.`,
   },
   {
-    title: "Reporting & Refinement",
-    description: `Generate detailed threat briefings and 
-continuously optimize feeds based on evolving threats. `,
+    title: "Secure Dev Collaboration and Closure ",
+    description: `Consult with developers to explain findings, implement fixes, and improve practices.`,
   },
 ];
 
 const reasons = [
   {
-    title: "AI-Powered, Expert-Driven Insights",
-    description: `Blends machine learning automation with expert analysis for deeper, 
-contextual insights. `,
+    title: " Hybrid Audit Methodology ",
+    description: ` Automated tools combined with expert manual inspection.`,
   },
   {
-    title: "Tailored Intelligence for Your Business",
-    description: `Delivers vertical-specific threat data tailored to business size, industry, 
-and geography. `,
+    title: "Language and Platform Agnosticism",
+    description: `Support for over 25+ languages and frameworks. `,
   },
   {
-    title: "Seamless Security Integration",
-    description: `Easily integrates with SIEMs, firewalls, EDRs, and SOAR platforms for 
-automated defense. `,
+    title: "OWASP + SANS Alignment ",
+    description: `Our findings are mapped to globally accepted standards.`,
   },
   {
-    title: "High-Fidelity, Low-Noise Feeds",
-    description: `Provides constantly updated, high-fidelity feeds with minimal false 
-positives. 
+    title: "Dev-Friendly Reports ",
+    description: `Actionable, easy-to-follow reports tailored for developer consumption.`,
+  },
+  {
+    title: "CI/CD Friendly Integrations ",
+    description: `Seamless into GitLab, Jenkins, Bitbucket, and more.`,
+  },
+  {
+    title: "End-to-End Security Partner ",
+    description: `We support you from discovery through resolution and verification. 
 `,
-  },
-  {
-    title: "Proactive Threat Hunting Capabilities",
-    description: `Enables threat hunting and proactive posture improvements, not just 
-detection.`,
-  },
-  {
-    title: "Trusted by Industry Leaders",
-    description: `Trusted by global enterprises, government bodies, and MSSPs for 
-precision intelligence. `,
   },
 ];
 
-// gsap.registerPlugin(CustomEase);
-gsap.registerPlugin(ScrollTrigger);
 
-function ThreatIntelligence() {
+function SecurecodeReview() {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
 
   return (
     <div>
       <div className="content-endpoint-service">
-        <div className="about-page-fixed"></div>
         <div className="servicepage-overall-container">
           <div className="ap-first-section sp-first-section ">
             <div className="pages-circle">
@@ -187,23 +160,27 @@ function ThreatIntelligence() {
             </div>
             <div className="content">
               <button className="service-title-tag about-title-tag">
-                About Threat Intelligence
+                About Secure Code Review
               </button>
               <h1>
-                Threat Intelligence
+                Secure Code Review
                 <br />
-                <span>Actionable Insights. Proactive Defense.</span>
+                <span>Let`s Secure Deep!</span>
               </h1>
               <p>
-                XecureOne delivers real-time threat intelligence to help
-                organizations detect, understand, and neutralize cyber threats
-                before they cause harm. We track attacker infrastructure,
-                malware trends, and global threat behavior to inform proactive
-                security decisions.
+                XecureOne is your trusted cybersecurity partner — ideal for
+                businesses seeking top-tier protection without an in-house
+                security team. We specialize in safeguarding your digital
+                landscape with cutting-edge solutions.{" "}
               </p>
             </div>
             <div className="btn">
-              <div className="let-connect-btn" onClick={() => navigate("/contact")}>Let's Connect</div>
+              <div
+                className="let-connect-btn"
+                onClick={() => navigate("/contact")}
+              >
+                Let's Connect
+              </div>
             </div>
           </div>
 
@@ -218,19 +195,20 @@ function ThreatIntelligence() {
               </div>
               <div className="aboutservice-content">
                 <h3 className="sub-heading">
-                  What is <span>Threat Intelligence?</span>
+                  What is <span>Secure code review</span>
                 </h3>
                 <div className="para-content">
                   <p>
-                    Threat intelligence is the process of collecting, analyzing,
-                    and interpreting information about potential or current
-                    cyber threats. It helps organizations understand who might
-                    attack them, how, and why. Sources include open-source data,
-                    dark web monitoring, and security research. It provides
-                    actionable insights to detect, prevent, and respond to
-                    attacks. It can be strategic, tactical, operational, or
-                    technical. Its goal is to reduce risks and improve overall
-                    cybersecurity posture
+                    Secure code review is the process of examining application
+                    source code to identify security flaws before deployment. It
+                    helps find vulnerabilities like SQL injection, XSS, insecure
+                    authentication, and poor encryption practices. Reviews can
+                    be manual (done by security experts) or automated (using
+                    scanning tools). The process ensures code follows secure
+                    coding standards and best practices. It is often done during
+                    the development lifecycle to fix issues early. The goal is
+                    to prevent security breaches by ensuring the code is robust
+                    and safe.
                   </p>
                 </div>
               </div>
@@ -241,7 +219,7 @@ function ThreatIntelligence() {
             <div className="sp-circle-bg-3"></div>
             <div className="sp-circle-bg-4"></div>
             <h2>
-              Benefits Of <span>Threat Intelligence</span>
+              Benefits Of <span>Secure Code Review</span>
             </h2>
             <div className="benefits-container">
               {benefits.map((benefit, index) => (
@@ -260,14 +238,8 @@ function ThreatIntelligence() {
           <div className="emn-section">
             <div className="heading">
               <h2>
-                Determining The Need For Our <span>Threat Intelligence </span>
+                Determining The Need For Our <span>Secure Code Review</span>
               </h2>
-              {/* <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Perspiciatis maxime reprehenderit provident omnis, voluptatibus
-                quo ut aut, quidem praesentium, voluptatem porro quam labore
-                similique tempora soluta? Incidunt at quas quisquam.
-              </p> */}
             </div>
 
             <div className="emn-grid">
@@ -284,7 +256,7 @@ function ThreatIntelligence() {
           <div className="five-step-section">
             <div className="five-step-title">
               <p>5-Step Process for</p>
-              <h2>Threat Intelligence</h2>
+              <h2>Secure Code Review</h2>
             </div>
             <div className="five-step-container">
               {steps.map((step, idx) => (
@@ -324,7 +296,7 @@ function ThreatIntelligence() {
 
           <div className="why-us-section">
             <h2 className="why-us-title">
-              Why XecureOne’s Threat Intelligence is Best ?
+              Why XecureOne Excels at Code Review ?
             </h2>
             <div className="why-us-grid">
               {reasons.map((reason, idx) => (
@@ -341,12 +313,9 @@ function ThreatIntelligence() {
 
           <GetSecured />
         </div>
-        <div className="last-section footer">
-          <Footer />
-        </div>
       </div>
     </div>
   );
 }
 
-export default Transition(ThreatIntelligence);
+export default SecurecodeReview;

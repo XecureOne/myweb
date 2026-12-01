@@ -2,17 +2,11 @@ import React from "react";
 import "../Styles/GetSecured.css";
 import { useState, useEffect, useCallback } from "react";
 import { RxCross2 } from "react-icons/rx";
-import DatePicker from "react-datepicker";
-import gsap from "gsap";
 import { sendLead, LeadError, LEADS_EMAIL } from "../lib/leads";
 import Turnstile from "./Turnstile";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import { toast } from "react-toastify";
 
-gsap.registerPlugin(ScrollTrigger);
 
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 const purposeOptions = [
   { value: "general", label: "General Meeting" },
   { value: "technical", label: "Technical Support" },
@@ -20,6 +14,13 @@ const purposeOptions = [
   { value: "explore", label: "Explore Service" },
   { value: "other", label: "Other" },
 ];
+// The current local time in the format a datetime-local field uses, so past times can't be picked.
+function localNow() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+}
+
 function GetSecured() {
   const [isPopUpOpen, setIsPopUpOpen] = useState(false);
 
@@ -43,7 +44,7 @@ function GetSecured() {
   const [loading, setLoading] = useState(false);
   const [purpose, setPurpose] = useState("");
   const [otherPurpose, setOtherPurpose] = useState("");
-  const [dateTime, setDateTime] = useState(new Date());
+  const [dateTime, setDateTime] = useState(""); // "YYYY-MM-DDTHH:MM" from the browser's own date-and-time field
 
   const [website, setWebsite] = useState(""); // hidden field: only bots fill it in
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -60,7 +61,7 @@ function GetSecured() {
     // The visitor's own local time, with their time zone, so nobody has to convert.
     // (dateStyle can't be combined with timeZoneName, so the zone is added separately.)
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    const when = `${dateTime.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} ${zone}`.trim();
+    const when = `${new Date(dateTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} ${zone}`.trim();
     const label = purposeOptions.find((o) => o.value === finalPurpose)?.label || finalPurpose;
 
     setLoading(true);
@@ -81,7 +82,7 @@ function GetSecured() {
       setEmail("");
       setPurpose("");
       setOtherPurpose("");
-      setDateTime(new Date());
+      setDateTime("");
       setMessage("");
       closePopUp();
     } catch (error) {
@@ -134,12 +135,12 @@ function GetSecured() {
 
             <div className="popup-flex">
               <div className="popup-left">
-                <DotLottieReact
-                  src="https://lottie.host/cda63d25-fcca-45a7-9403-21932297c196/rFNzE14CIQ.lottie"
-                  loop
-                  autoplay
-                  className="gif-animate"
-                />
+                <h3>What happens next</h3>
+                <ul>
+                  <li>We confirm a time by email, usually within one working day.</li>
+                  <li>A free 30-minute call about what you need tested and why.</li>
+                  <li>A fixed quote in writing before any work starts.</li>
+                </ul>
               </div>
               <div className="popup-right">
                 <form className="consultation-form" onSubmit={handleSubmit}>
@@ -195,14 +196,14 @@ function GetSecured() {
                       )}
                     </div>
                     <div className="form-group half" style={{ width: "60%" }}>
-                      <label>Date & Time</label>
-                      <DatePicker
-                        selected={dateTime}
-                        onChange={setDateTime}
-                        showTimeSelect
-                        dateFormat="MMMM d, yyyy h:mm aa"
-                        minDate={new Date()}
+                      <label htmlFor="consult-when">Date & Time</label>
+                      <input
+                        type="datetime-local"
+                        id="consult-when"
                         className="form-input"
+                        value={dateTime}
+                        onChange={(e) => setDateTime(e.target.value)}
+                        min={localNow()}
                         required
                       />
                     </div>

@@ -1,11 +1,8 @@
 import React from "react";
+import "../../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../../Styles/ServicePageNew.css";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
+import { useState } from "react";
 import GetSecured from "../../Components/GetSecured";
-import Footer from "../../Components/Footer";
-import Transition from "../Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useNavigate } from "react-router-dom";
 import img1 from "../../assets/ServicePage/compliance.png";
 import img2 from "../../assets/ServicePage/preparedness.png";
@@ -302,30 +299,15 @@ const reasons = [
   },
 ];
 
-// gsap.registerPlugin(CustomEase);
-gsap.registerPlugin(ScrollTrigger);
 
 function NextGenFirewall() {
   const [selected, setSelected] = useState("antivirus");
 
   const current = contents[selected];
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
   const navigate = useNavigate();
   return (
     <div>
       <div className="content-endpoint-service">
-        <div className="about-page-fixed"></div>
         <div className="servicepage-overall-container">
           <div className="ap-first-section sp-first-section ">
             <div className="pages-circle">
@@ -554,12 +536,9 @@ function NextGenFirewall() {
 
           <GetSecured />
         </div>
-        <div className="last-section footer">
-          <Footer />
-        </div>
       </div>
     </div>
   );
 }
 
-export default Transition(NextGenFirewall);
+export default NextGenFirewall;

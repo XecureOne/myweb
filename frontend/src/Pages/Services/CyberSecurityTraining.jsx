@@ -1,11 +1,7 @@
 import React from "react";
+import "../../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../../Styles/ServicePageNew.css";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
 import GetSecured from "../../Components/GetSecured";
-import Footer from "../../Components/Footer";
-import Transition from "../Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useNavigate } from "react-router-dom";
 import img1 from "../../assets/ServicePage/compliance.png";
 import img2 from "../../assets/ServicePage/preparedness.png";
@@ -136,28 +132,13 @@ const reasons = [
   },
 ];
 
-// gsap.registerPlugin(CustomEase);
-gsap.registerPlugin(ScrollTrigger);
 
 function CybersecurityTraining() {
    const navigate = useNavigate();
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
 
   return (
     <div>
       <div className="content-endpoint-service">
-        <div className="about-page-fixed"></div>
         <div className="servicepage-overall-container">
           <div className="ap-first-section sp-first-section ">
             <div className="pages-circle">
@@ -302,12 +283,9 @@ function CybersecurityTraining() {
 
           <GetSecured />
         </div>
-        <div className="last-section footer">
-          <Footer />
-        </div>
       </div>
     </div>
   );
 }
 
-export default Transition(CybersecurityTraining);
+export default CybersecurityTraining;

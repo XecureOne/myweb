@@ -4,51 +4,68 @@
   "pages": {
     "/": {
       "title": "XecureOne | Cybersecurity testing, products and training",
-      "description": "XecureOne helps businesses find and fix security weaknesses: penetration testing, secure code review, compliance readiness and hands-on cybersecurity training."
+      "description": "XecureOne helps businesses find and fix security weaknesses: penetration testing, secure code review, compliance readiness and hands-on cybersecurity training.",
+      "module": "./Pages/HomePage.jsx"
     },
     "/about": {
       "title": "About XecureOne | Cybersecurity company in India",
-      "description": "Who we are at XecureOne: certified security testers helping businesses protect their data, meet compliance requirements and grow safely."
+      "description": "Who we are at XecureOne: certified security testers helping businesses protect their data, meet compliance requirements and grow safely.",
+      "module": "./Pages/AboutPage.jsx"
     },
     "/contact": {
       "title": "Contact XecureOne | Book a free security consultation",
-      "description": "Talk to XecureOne about penetration testing, compliance or security training. Send us a message or book a free consultation."
+      "description": "Talk to XecureOne about penetration testing, compliance or security training. Send us a message or book a free consultation.",
+      "module": "./Pages/ContactPageFinal.jsx"
     },
     "/PenTesting": {
       "title": "Penetration Testing (VAPT) | XecureOne",
-      "description": "Web, mobile, API, network and wireless penetration testing by certified testers (CEH, OSCP), with clear reports and fix guidance."
+      "description": "Web, mobile, API, network and wireless penetration testing by certified testers (CEH, OSCP), with clear reports and fix guidance.",
+      "module": "./Pages/Services/PenetrationTesting.jsx"
     },
     "/SecureCodeReview": {
       "title": "Secure Code Review | XecureOne",
-      "description": "Manual and automated review of your application code for OWASP Top 10 flaws and beyond, with practical fixes your developers can apply."
+      "description": "Manual and automated review of your application code for OWASP Top 10 flaws and beyond, with practical fixes your developers can apply.",
+      "module": "./Pages/Services/SecureCodeReview.jsx"
     },
     "/CyberSecurityTraining": {
       "title": "Cybersecurity Training | XecureOne",
-      "description": "Phishing simulations, awareness workshops and compliance training tailored to your team and your business risks."
+      "description": "Phishing simulations, awareness workshops and compliance training tailored to your team and your business risks.",
+      "module": "./Pages/Services/CyberSecurityTraining.jsx"
     },
     "/EndpointSecurity": {
       "title": "Endpoint Security | XecureOne",
-      "description": "Protection for laptops, phones and servers: real-time threat detection, EDR, device control and encryption."
+      "description": "Protection for laptops, phones and servers: real-time threat detection, EDR, device control and encryption.",
+      "module": "./Pages/Services/Endpointsecurity.jsx"
     },
     "/NextGenerationFirewall": {
       "title": "Next-Generation Firewall | XecureOne",
-      "description": "Next-generation firewall setup and management with intrusion prevention, application control and VPN support."
+      "description": "Next-generation firewall setup and management with intrusion prevention, application control and VPN support.",
+      "module": "./Pages/Services/NextGenFirewall.jsx"
     },
     "/EmailSecurity": {
       "title": "Email Security | XecureOne",
-      "description": "Protection against phishing, spam and email-borne attacks, integrated with your existing email platform."
+      "description": "Protection against phishing, spam and email-borne attacks, integrated with your existing email platform.",
+      "module": "./Pages/Services/EmailSecurityProactive.jsx"
     },
     "/MalwareAnalysis": {
       "title": "Malware Analysis | XecureOne",
-      "description": "Identify, analyse and contain malicious software with signature, behavioural and sandbox analysis."
+      "description": "Identify, analyse and contain malicious software with signature, behavioural and sandbox analysis.",
+      "module": "./Pages/Services/MalwareAnalysis.jsx"
     },
     "/CyberLegelSupport": {
       "title": "Cyber Legal Support | XecureOne",
-      "description": "Guidance on data privacy compliance, incident reporting and breach notification under Indian and international cyber law."
+      "description": "Guidance on data privacy compliance, incident reporting and breach notification under Indian and international cyber law.",
+      "module": "./Pages/Services/CyberlegalSupport.jsx"
     },
     "/ThreatIntelligence": {
       "title": "Threat Intelligence | XecureOne",
-      "description": "Threat intelligence that helps you anticipate attacker tactics and act before an incident."
+      "description": "Threat intelligence that helps you anticipate attacker tactics and act before an incident.",
+      "module": "./Pages/Services/ThreatIntelligence.jsx"
     }
+  },
+  "notFound": {
+    "title": "Page not found · XecureOne",
+    "description": "This page doesn't exist or has moved.",
+    "module": "./Pages/NotFound.jsx"
   }
 }

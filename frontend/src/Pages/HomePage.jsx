@@ -1,19 +1,10 @@
-import React, { useEffect, useRef, useState, useLayoutEffect } from "react";
-import { gsap } from "gsap";
+import { useEffect, useRef, useState } from "react";
 import "../Styles/Homepage.css";
 import { BsPatchCheckFill } from "react-icons/bs";
 import WhyChooseUs from "../Components/WhyChooseUs";
 import { IoStar } from "react-icons/io5";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import Footer from "../Components/Footer";
-import Transition from "./Transition";
 import { GoPlus, GoX } from "react-icons/go";
 import GetSecured from "../Components/GetSecured";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import penetrationTesting from "../assets/ServiceImg/penetrationtesting.png";
 import endpoint from "../assets/ServiceImg/endpoint.png";
 import malware from "../assets/ServiceImg/malwareanalysis.png";
@@ -25,8 +16,6 @@ import support from "../assets/ServiceImg/support.png";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import dot from "../assets/dot.png";
-import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import partner1 from "../assets/OurPartner/img1.jpg";
 import partner2 from "../assets/OurPartner/img2.jpg";
 import partner3 from "../assets/OurPartner/img3.jpg";
@@ -111,8 +100,6 @@ const partnerLogos = [
 ];
 
 function HomePage() {
-  const scrollRef = useRef(null);
-  const containerRef = useRef(null);
   const [expandedIndex, setExpandedIndex] = useState(null);
   const navigate = useNavigate();
 
@@ -126,35 +113,6 @@ function HomePage() {
     setExpandedIndex((prev) => (prev === index ? null : index));
   };
   const location = useLocation();
-  // scroll fixed effect with window
-  useEffect(() => {
-    const scrollEl = scrollRef.current;
-    const container = containerRef.current;
-
-    const scrollWidth = scrollEl.scrollWidth;
-    const viewportWidth = scrollEl.clientWidth;
-    const horizontalScrollLength = scrollWidth - viewportWidth;
-
-    const ctx = gsap.context(() => {
-      gsap.to(scrollEl, {
-        x: -horizontalScrollLength,
-        ease: "none",
-        scrollTrigger: {
-          trigger: container,
-          start: "top top",
-          end: () => `${scrollEl.scrollWidth}`, 
-
-          scrub: true,
-          pin: true,
-          anticipatePin: 2,
-        },
-      });
-      ScrollTrigger.refresh();
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const hasScrolledRef = useRef(false);
 
   useEffect(() => {
@@ -229,7 +187,6 @@ function HomePage() {
           <section id="explore-services-section">
             <div
               className="hp-second-section service-section"
-              ref={containerRef}
             >
               <div className="secondsec-left">
                 <div className="outside-box">
@@ -252,7 +209,7 @@ function HomePage() {
                   </h2>
                 </div>
 
-                <div className="all-service" ref={scrollRef}>
+                <div className="all-service">
                   <div
                     className="services service1"
                     onClick={() => {
@@ -845,37 +802,9 @@ function HomePage() {
               </p>
             </div>
             <div className="slider-container">
-              <Swiper
-                modules={[Navigation, Pagination, Autoplay]}
-                spaceBetween={50}
-                slidesPerView={3} // default: desktop large screens
-                breakpoints={{
-                  0: { slidesPerView: 1 }, // mobile
-                  900: { slidesPerView: 2 }, // tablet
-                  1200: { slidesPerView: 3 }, // desktop
-                }}
-                onBeforeInit={(swiper) => {
-                  swiper.params.navigation.prevEl =
-                    ".swiper-button-prev-custom";
-                  swiper.params.navigation.nextEl =
-                    ".swiper-button-next-custom";
-                  swiper.params.pagination.el = ".custom-pagination";
-                }}
-                navigation={{
-                  nextEl: ".swiper-button-next-custom",
-                  prevEl: ".swiper-button-prev-custom",
-                }}
-                pagination={{
-                  clickable: true,
-                  el: ".custom-pagination",
-                }}
-                autoplay={{ delay: 5000 }}
-                loop
-                className="client-boxall"
-              >
+              <div className="client-boxall client-grid">
                 {testimonials.map((client, index) => (
-                  <SwiperSlide key={index}>
-                    <div className="boxs box1">
+                  <div className="boxs box1" key={index}>
                       <div className="card boxs-card">
                         <div className="blur-circle circle1 parallax-circle"></div>
                         <div className="blur-circle circle2 parallax-circle"></div>
@@ -900,19 +829,7 @@ function HomePage() {
                         <IoStar className="stat-icon" />
                       </div>
                     </div>
-                  </SwiperSlide>
                 ))}
-              </Swiper>
-
-              {/* Bottom Navigation + Pagination */}
-              <div className="custom-pagination"></div>
-              <div className="navigation">
-                <div className="swiper-button-prev-custom">
-                  <MdOutlineKeyboardArrowLeft />
-                </div>
-                <div className="swiper-button-next-custom">
-                  <MdOutlineKeyboardArrowRight />
-                </div>
               </div>
             </div>
           </div>
@@ -1001,7 +918,6 @@ function HomePage() {
           </section>
 
           <div className="hp-last-section footer-section">
-            <Footer />
           </div>
         </div>
       </div>
@@ -1009,4 +925,4 @@ function HomePage() {
   );
 }
 
-export default Transition(HomePage);
+export default HomePage;

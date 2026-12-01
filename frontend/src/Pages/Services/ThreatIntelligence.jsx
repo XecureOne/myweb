@@ -1,158 +1,149 @@
 import React from "react";
+import "../../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../../Styles/ServicePageNew.css";
-import { useEffect, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
 import GetSecured from "../../Components/GetSecured";
-import Footer from "../../Components/Footer";
-import Transition from "../Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useNavigate } from "react-router-dom";
 import img1 from "../../assets/ServicePage/compliance.png";
 import img2 from "../../assets/ServicePage/preparedness.png";
 import img3 from "../../assets/ServicePage/riskreduction.png";
 import img4 from "../../assets/ServicePage/breach.png";
 import img5 from "../../assets/ServicePage/advisory.png";
 import img6 from "../../assets/ServicePage/review.png";
-import { useNavigate } from "react-router-dom";
 
 const benefits = [
   {
-    title: "Compliance Clarity",
+    title: "Early Threat Detection",
     img: img1,
-    description: ` Understand and align with global data protection regulations 
-like GDPR, HIPAA, and PCI DSS. `,
+    description: `Spot advanced, fast-moving threats across your environment before they exploit vulnerabilities—minimizing exposure.`,
   },
   {
-    title: "Legal Preparedness",
+    title: "Informed Decision-Making",
     img: img2,
-    description: ` Be legally ready for cyber incidents, audits, or data breaches 
-through well-defined protocols and evidence-handling.`,
+    description: `Equip your security team with contextual threat data to drive precise, prioritized, and timely actions.`,
   },
   {
-    title: "Risk Reduction",
-     img: img3,
-    description: ` Avoid legal penalties, brand damage, and operational disruption 
-through proactive legal strategy.`,
+    title: "Customized Threat Feeds",
+    img: img3,
+    description: `Receive real-time, industry-specific intelligence tailored to your sector, geography, and threat profile.`,
   },
   {
-    title: "Breach Notification Guidance",
-     img: img4,
-    description: ` Get expert support on breach disclosure timelines, 
-regulatory filings, and customer communication.`,
+    title: "Faster Incident Response",
+    img: img4,
+    description: `Identify and react to IOCs with speed, reducing dwell time and limiting potential breach impact.`,
   },
   {
-    title: "Incident Legal Advisory ",
-     img: img5,
-    description: ` Receive on-demand legal counsel during active incidents to 
-protect sensitive communications and guide response.`,
+    title: "Threat Hunting Support",
+    img: img5,
+    description: `Empower internal SOCs or MSSPs with enriched intel on attacker TTPs to proactively search and eliminate threats.`,
   },
   {
-    title: "Contract & Policy Review ",
-     img: img6,
-    description: `Strengthen security clauses, third-party agreements, and 
-internal policies to reduce legal exposure. `,
-  },
-];
-const needs = [
-  {
-    title: "Evolving Cyber Laws",
-    description: `Cyber laws are evolving quickly, and non-compliance can lead to fines, lawsuits, and reputational harm.`,
-  },
-  {
-    title: "Lack of Legal Frameworks",
-    description: `Many businesses lack legal frameworks to guide incident response or digital evidence handling.`,
-  },
-  {
-    title: "Increased Regulatory Scrutiny",
-    description: `Regulatory bodies are increasing scrutiny on breach notification and data usage.`,
-  },
-  {
-    title: "Compliance Obligations After Incidents",
-    description: `Cyber incidents often trigger contractual and statutory obligations.`,
-  },
-  {
-    title: "Critical Role of Legal Documentation",
-    description: `Legal documentation is essential during forensic investigations and post-breach litigation.`,
+    title: "Improved Risk Management",
+    img: img6,
+    description: `Focus resources on the most probable and impactful risks using actionable intelligence insights.`,
   },
 ];
 
+const needs = [
+  {
+    title: "Evolving Threat Landscape",
+    description: `Increasingly sophisticated threat actors require constant monitoring and 
+evolving defense mechanisms. 
+`,
+  },
+  {
+    title: "Data Without Context",
+    description: `Lack of context in raw security data hinders accurate response. `,
+  },
+  {
+    title: "Proactive Over Reactive",
+    description: `Organizations must shift from reactive to proactive cybersecurity 
+strategies.`,
+  },
+  {
+    title: "Reducing Alert Fatigue",
+    description: `High false positives lead to alert fatigue and missed real threats. `,
+  },
+  {
+    title: "Adapting to Change",
+    description: `Rapidly changing digital infrastructure and attack vectors demand 
+dynamic intel. `,
+  },
+  {
+    title: "Compliance-Driven Visibility",
+    description: `Regulatory compliance increasingly mandates threat visibility and 
+reporting. `,
+  },
+];
 const steps = [
   {
-    title: "egal Risk Assessment ",
-    description: `– Evaluate exposure to cyber regulations and contractual 
-liabilities.`,
+    title: "Threat Landscape Assessment",
+    description: ` Analyze external and internal risk 
+factors unique to your sector, region, and threat exposure. `,
   },
   {
-    title: "Policy & Documentation Review",
-    description: `Analyze and refine data privacy policies, security 
-clauses, and incident response plans.`,
+    title: "Data Collection & Aggregation",
+    description: ` Aggregate IOCs, TTPs, and data from 
+OSINT, dark web, honeypots, and partner feeds. `,
   },
   {
-    title: "Incident Legal Support",
-    description: ` Provide immediate counsel during breaches to ensure 
-privilege, proper communication, and lawful handling. `,
+    title: "Analysis & Correlation",
+    description: `Enrich and cross-reference threat data using 
+machine learning and expert threat analysts. `,
   },
   {
-    title: "Compliance Alignment",
-    description: `Assist in aligning cybersecurity operations with legal 
-mandates through custom frameworks. `,
+    title: "Alerting & Integration",
+    description: `Distribute relevant threat alerts and integrate 
+with SIEM, SOAR, and other security platforms. `,
   },
   {
-    title: "Post-Incident Forensics & Representation",
-    description: `– Support digital investigations, prepare 
-reports, and offer legal representation if needed. `,
+    title: "Reporting & Refinement",
+    description: `Generate detailed threat briefings and 
+continuously optimize feeds based on evolving threats. `,
   },
 ];
 
 const reasons = [
   {
-    title: "Specialized Legal Expertise",
-    description: `Staffed with legal experts specializing in cybersecurity, privacy, and technology law.`,
+    title: "AI-Powered, Expert-Driven Insights",
+    description: `Blends machine learning automation with expert analysis for deeper, 
+contextual insights. `,
   },
   {
-    title: "Comprehensive Support",
-    description: `Combines legal advisory with real-time incident support and post-breach analysis.`,
+    title: "Tailored Intelligence for Your Business",
+    description: `Delivers vertical-specific threat data tailored to business size, industry, 
+and geography. `,
   },
   {
-    title: "Regulatory Compliance Assurance",
-    description: `Ensures compliance with international, federal, and sector-specific data regulations.`,
+    title: "Seamless Security Integration",
+    description: `Easily integrates with SIEMs, firewalls, EDRs, and SOAR platforms for 
+automated defense. `,
   },
   {
-    title: "Global Advisory Capability",
-    description: `Offers cross-border breach advisory and multilingual documentation preparation.`,
+    title: "High-Fidelity, Low-Noise Feeds",
+    description: `Provides constantly updated, high-fidelity feeds with minimal false 
+positives. 
+`,
   },
   {
-    title: "Seamless Team Integration",
-    description: `Integrates with your IT and security teams to provide cohesive, timely legal guidance.`,
+    title: "Proactive Threat Hunting Capabilities",
+    description: `Enables threat hunting and proactive posture improvements, not just 
+detection.`,
   },
   {
-    title: "Proven Industry Trust",
-    description: `Trusted by enterprises, legal firms, and government entities for cyberlaw strategy and response.`,
+    title: "Trusted by Industry Leaders",
+    description: `Trusted by global enterprises, government bodies, and MSSPs for 
+precision intelligence. `,
   },
 ];
 
 
-// gsap.registerPlugin(CustomEase);
-gsap.registerPlugin(ScrollTrigger);
-
-function CyberlegalSupport() {
+function ThreatIntelligence() {
   const navigate = useNavigate();
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
+
 
   return (
     <div>
       <div className="content-endpoint-service">
-        <div className="about-page-fixed"></div>
         <div className="servicepage-overall-container">
           <div className="ap-first-section sp-first-section ">
             <div className="pages-circle">
@@ -175,23 +166,21 @@ function CyberlegalSupport() {
                 </div>
               </div>
             </div>
-            <div className="content ">
+            <div className="content">
               <button className="service-title-tag about-title-tag">
-                About Cyber Legal Support
+                About Threat Intelligence
               </button>
               <h1>
-                Cyber Legal Support
+                Threat Intelligence
                 <br />
-                <span>Bridging Law and Cybersecurity </span>
+                <span>Actionable Insights. Proactive Defense.</span>
               </h1>
               <p>
-                Navigating today’s digital landscape requires more than just
-                technical defense—it demands legal resilience. XecureOne’s
-                Cyberlegal Support services help organizations stay compliant,
-                prepare for cyber incidents, and respond with precision when
-                legal matters arise. We bridge the gap between cybersecurity,
-                privacy law, and regulatory obligations so that you remain
-                protected in the courtroom as well as the boardroom.
+                XecureOne delivers real-time threat intelligence to help
+                organizations detect, understand, and neutralize cyber threats
+                before they cause harm. We track attacker infrastructure,
+                malware trends, and global threat behavior to inform proactive
+                security decisions.
               </p>
             </div>
             <div className="btn">
@@ -210,20 +199,19 @@ function CyberlegalSupport() {
               </div>
               <div className="aboutservice-content">
                 <h3 className="sub-heading">
-                  What is <span>Cyberlegal Support?</span>
+                  What is <span>Threat Intelligence?</span>
                 </h3>
                 <div className="para-content">
                   <p>
-                    Cyber legal support refers to legal assistance and guidance
-                    related to digital crimes, online disputes, and
-                    cybersecurity issues. It helps individuals and businesses
-                    understand and comply with cyber laws and regulations.
-                    Includes handling cases of hacking, data breaches, online
-                    fraud, and cyber harassment. Covers drafting and reviewing
-                    IT policies, contracts, and compliance documents. Assists in
-                    responding to cyber incidents, investigations, and evidence
-                    collection. Provides representation in court or with
-                    authorities for cybercrime matters.
+                    Threat intelligence is the process of collecting, analyzing,
+                    and interpreting information about potential or current
+                    cyber threats. It helps organizations understand who might
+                    attack them, how, and why. Sources include open-source data,
+                    dark web monitoring, and security research. It provides
+                    actionable insights to detect, prevent, and respond to
+                    attacks. It can be strategic, tactical, operational, or
+                    technical. Its goal is to reduce risks and improve overall
+                    cybersecurity posture
                   </p>
                 </div>
               </div>
@@ -234,14 +222,12 @@ function CyberlegalSupport() {
             <div className="sp-circle-bg-3"></div>
             <div className="sp-circle-bg-4"></div>
             <h2>
-              Benefits Of <span>Cyber Legal Support</span>
+              Benefits Of <span>Threat Intelligence</span>
             </h2>
             <div className="benefits-container">
               {benefits.map((benefit, index) => (
                 <div className="benefit-card" key={index}>
-                  <div className="circle-benefits-card">
-                    <img src={benefit.img} />
-                  </div>
+                  <div className="circle-benefits-card"> <img src={benefit.img} /></div>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.description}</p>
                 </div>
@@ -255,7 +241,7 @@ function CyberlegalSupport() {
           <div className="emn-section">
             <div className="heading">
               <h2>
-                Determining The Need For Our <span>Cyber legal Support</span>
+                Determining The Need For Our <span>Threat Intelligence </span>
               </h2>
               {/* <p>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -268,7 +254,7 @@ function CyberlegalSupport() {
             <div className="emn-grid">
               {needs.map((need, idx) => (
                 <div className="emn-card" key={idx}>
-                <h3>{need.title}</h3>
+                  <h3>{need.title}</h3>
                   <p>{need.description}</p>
                 </div>
               ))}
@@ -279,7 +265,7 @@ function CyberlegalSupport() {
           <div className="five-step-section">
             <div className="five-step-title">
               <p>5-Step Process for</p>
-              <h2>Cyber legal Support</h2>
+              <h2>Threat Intelligence</h2>
             </div>
             <div className="five-step-container">
               {steps.map((step, idx) => (
@@ -319,7 +305,7 @@ function CyberlegalSupport() {
 
           <div className="why-us-section">
             <h2 className="why-us-title">
-              Why XecureOne’s Cyberlegal Support is Best ?
+              Why XecureOne’s Threat Intelligence is Best ?
             </h2>
             <div className="why-us-grid">
               {reasons.map((reason, idx) => (
@@ -336,12 +322,9 @@ function CyberlegalSupport() {
 
           <GetSecured />
         </div>
-        <div className="last-section footer">
-          <Footer />
-        </div>
       </div>
     </div>
   );
 }
 
-export default Transition(CyberlegalSupport);
+export default ThreatIntelligence;

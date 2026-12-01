@@ -1,13 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Footer from "../Components/Footer";
 
 export default function NotFound() {
   return (
     <>
-      <title>Page not found · XecureOne</title>
-      <meta name="robots" content="noindex" />
-      <main
+      <div
         style={{
           minHeight: "70vh",
           display: "flex",
@@ -28,8 +25,7 @@ export default function NotFound() {
           <Link to="/">Home</Link>
           <Link to="/contact">Contact</Link>
         </p>
-      </main>
-      <Footer />
+      </div>
     </>
   );
 }

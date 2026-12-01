@@ -1,13 +1,13 @@
 body.light-theme .circle-bg-3 {
-  background: #cfa2f7;
+  background: #a99cff;
   opacity: 0.8;
 }
 body.light-theme .circle-bg-4 {
-  background: #9696ee;
+  background: #8c7cff;
   opacity: 0.4;
 }
 body.light-theme .circle-bg-2 {
-  background: #9696ee;
+  background: #8c7cff;
   top: -200px;
   left: -200px;
   opacity: 0.3;
@@ -250,7 +250,7 @@ body.light-theme .hp-sixth-section {
   left: 200px;
   width: 1000px;
   height: 100px;
-  background: #abd9d9;
+  background: #a99cff;
   opacity: 0.6;
   border-radius: 50%;
   filter: blur(100px);
@@ -265,7 +265,7 @@ body.light-theme .hp-sixth-section {
   left: 00px;
   width: 1000px;
   height: 300px;
-  background: #9696ee;
+  background: #8c7cff;
   opacity: 0.2;
   border-radius: 50%;
   filter: blur(100px);
@@ -277,7 +277,7 @@ body.light-theme .hp-sixth-section {
   right: 0px;
   width: 1000px;
   height: 300px;
-  background: #cfa2f7;
+  background: #a99cff;
   opacity: 0.5;
   filter: blur(100px);
   z-index: -900;
@@ -289,7 +289,7 @@ body.light-theme .hp-sixth-section {
   left: -200px;
   width: 1000px;
   height: 300px;
-  background: #9696ee;
+  background: #8c7cff;
   opacity: 0.2;
   border-radius: 50%;
   filter: blur(100px);
@@ -301,7 +301,7 @@ body.light-theme .hp-sixth-section {
   left: 00px;
   width: 1000px;
   height: 300px;
-  background: #9696ee;
+  background: #8c7cff;
   opacity: 0.3;
   border-radius: 50%;
   filter: blur(100px);
@@ -313,7 +313,7 @@ body.light-theme .hp-sixth-section {
   right: 0px;
   width: 1000px;
   height: 400px;
-  background: #cfa2f7;
+  background: #a99cff;
   opacity: 0.2;
   filter: blur(100px);
   z-index: -900;
@@ -381,7 +381,7 @@ body.light-theme .hp-sixth-section {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #cfa2f7 50%,
+    #a99cff 50%,
     transparent 100%
   );
 }
@@ -480,7 +480,7 @@ body.light-theme .hp-sixth-section {
   left: -100px;
   width: 400px;
   height: 400px;
-  background: #abd9d9;
+  background: #a99cff;
   animation-delay: 0s;
   opacity: 0.5;
   border-radius: 50%;
@@ -510,7 +510,7 @@ body.light-theme .hp-sixth-section {
 .hp-second-section .secondsec-left .inside-box {
   min-height: 505px;
   background-color: rgba(255, 255, 255, 1);
-  background-image: url("../assets/CyberSecurity.webp");
+  background-image: linear-gradient(135deg, #2a2a2a, #1b1b1b); /* was an AI-generated image */
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -772,8 +772,8 @@ body.light-theme .hp-sixth-section {
   padding: 1.5px;
   background: linear-gradient(
     0deg,
-    rgb(141, 141, 218, 0.9) 0%,
-    rgb(141, 141, 218, 0.1),
+    rgba(140, 124, 255, 0.9) 0%,
+    rgba(140, 124, 255, 0.1),
     #ffffff00
   );
   border-radius: inherit;
@@ -791,7 +791,7 @@ body.light-theme .hp-sixth-section {
   bottom: 0px;
   background: linear-gradient(
     0deg,
-    rgb(141, 141, 218, 0.3) 0%,
+    rgba(140, 124, 255, 0.3) 0%,
     rgba(255, 255, 255, 0)
   );
   border-radius: 20px;
@@ -905,7 +905,7 @@ body.light-theme .hp-sixth-section {
   height: 10px;
   border-radius: 10px;
   background-color: #ccc;
-  background-color: #cfa2f7f5;
+  background-color: #a99cfff5;
   transform: scale(1);
 }
 .hp-fourth-section .navigation {
@@ -925,7 +925,7 @@ body.light-theme .hp-sixth-section {
   cursor: pointer;
   width: 50px;
   height: 50px;
-  background-color: rgba(207, 162, 247, 0.2);
+  background-color: rgba(169, 156, 255, 0.2);
   padding: 5px;
   border-radius: 50%;
   color: rgba(255, 255, 255);
@@ -935,7 +935,7 @@ body.light-theme .hp-sixth-section {
 
 .swiper-button-prev-custom:hover,
 .swiper-button-next-custom:hover {
-  background-color: rgba(207, 162, 247);
+  background-color: rgba(169, 156, 255);
 }
 
 /*  hp-fiveth-section */
@@ -1010,7 +1010,7 @@ body.light-theme .hp-sixth-section {
   position: absolute;
   inset: 0;
   padding: 1px;
-  background: linear-gradient(90deg, #cfa2f79e, #ffffff00 60%);
+  background: linear-gradient(90deg, #a99cff9e, #ffffff00 60%);
   border-radius: inherit;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -1108,7 +1108,7 @@ body.light-theme .hp-sixth-section {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #9696ee 50%,
+    #8c7cff 50%,
     transparent 100%
   );
 }
@@ -2099,4 +2099,16 @@ body.light-theme .hp-sixth-section {
     padding: 11px 16px;
     margin-top: 0px;
   }
+}
+
+/* PR 2: testimonials shown as a plain grid (the Swiper carousel was removed). */
+.hp-fourth-section .client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* PR 2: this column only held an AI-generated image, now removed. */
+.hp-second-section .secondsec-left {
+  display: none;
 }
