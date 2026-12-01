@@ -381,3 +381,147 @@ h2 {
     font-size: 14px;
   }
 }
+
+/* Helpers */
+.sr-only,
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.src {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin: 4px 0 0;
+}
+button.pill {
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font);
+}
+button.pill:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Newsletter strip (every page, above the footer) */
+.news-sub {
+  border-top: 1px solid #2a2a2a;
+  padding: 60px 0;
+  background: var(--bg);
+  font-family: var(--font);
+}
+.news-sub .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.news-sub h2 {
+  font-size: 33px;
+  line-height: 1.25;
+  margin: 0;
+}
+.news-sub .field {
+  display: flex;
+  border-bottom: 1px solid #8a8a8a;
+  padding-bottom: 10px;
+  align-items: center;
+  gap: 16px;
+}
+.news-sub input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: 16px var(--font);
+  padding: 8px 0;
+}
+.news-sub input::placeholder {
+  color: #b8b8b8;
+}
+.news-sub .src {
+  margin-top: 12px;
+}
+
+/* Sign-up dialog */
+dialog.signup {
+  margin: auto; /* App.css resets every margin to 0, which would pin the dialog to the top left */
+  max-height: calc(100vh - 32px);
+  width: min(520px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  color: #fff;
+  font-family: var(--font);
+}
+dialog.signup::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.signup form {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+}
+.signup h2 {
+  font-size: 24px;
+  margin: 0;
+  padding-right: 30px;
+}
+.signup p {
+  margin: 0;
+  color: var(--muted);
+}
+.signup label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.signup label i {
+  color: var(--accent);
+  font-style: normal;
+}
+.signup input,
+.signup textarea {
+  background: var(--bg);
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font: 15px var(--font);
+  padding: 11px 12px;
+}
+.signup input:focus,
+.signup textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.signup .pill {
+  justify-self: start;
+}
+.signup-x {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .news-sub .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .news-sub h2 {
+    font-size: 26px;
+  }
+}

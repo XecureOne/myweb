@@ -1,13 +1,34 @@
-// Receives contact and booking requests from xecureone.com and turns them into an email.
+// Receives contact, booking and sign-up requests from xecureone.com and turns them into an email.
 // Kept free of Cloudflare-only imports so it can be tested with plain Node (see handler.test.js).
 
 export const MAX_BODY = 10_000; // bytes
-const LIMITS = { name: 100, email: 200, company: 100, location: 100, purpose: 100, when: 100, message: 4000 };
-const REQUIRED = { contact: ["name", "email", "message"], booking: ["name", "email", "purpose", "when"] };
+const LIMITS = {
+  name: 100,
+  email: 200,
+  company: 100,
+  institution: 150,
+  product: 50,
+  location: 100,
+  purpose: 100,
+  when: 100,
+  message: 4000,
+};
+const REQUIRED = {
+  contact: ["name", "email", "message"],
+  booking: ["name", "email", "purpose", "when"],
+  newsletter: ["email"],
+  early_access: ["name", "email"],
+  notify: ["email", "product"],
+  training: ["name", "email", "institution"],
+};
+// Products people can ask to hear about. Anything else is refused, so the subject line can't be abused.
+const NOTIFY_PRODUCTS = ["CompliancePal", "New products"];
 const LABELS = {
   name: "Name",
   email: "Email",
-  company: "Company type",
+  company: "Company",
+  institution: "College or company",
+  product: "Product",
   location: "Location",
   purpose: "Purpose",
   when: "Preferred time",
@@ -74,6 +95,9 @@ export async function handle(request, env, deps) {
     if (!fields[key]) return reply(400, { error: `Please fill in ${LABELS[key].toLowerCase()}.` });
   }
   if (!EMAIL_RE.test(fields.email)) return reply(400, { error: "Please enter a valid email address." });
+  if (kind === "notify" && !NOTIFY_PRODUCTS.includes(fields.product)) {
+    return reply(400, { error: "Please check the form and try again." });
+  }
 
   if (env.TURNSTILE_SECRET) {
     const token = typeof data.turnstileToken === "string" ? data.turnstileToken : "";
@@ -92,7 +116,16 @@ export async function handle(request, env, deps) {
 
 /** The plain-text email body and subject for a lead. */
 export function formatLead({ kind, fields }) {
-  const subject = `${kind === "booking" ? "Consultation request" : "Website enquiry"}: ${fields.name}`;
+  // Each kind gets its own subject line, so the shared inbox (support@xecureone.com) can filter them.
+  const subjects = {
+    contact: `Website enquiry: ${fields.name}`,
+    booking: `Consultation request: ${fields.name}`,
+    newsletter: `Newsletter sign-up: ${fields.email}`,
+    early_access: `VaptPal early access: ${fields.name}`,
+    notify: `Notify me: ${fields.product}: ${fields.email}`,
+    training: `Training enquiry: ${fields.institution}`,
+  };
+  const subject = subjects[kind];
   const lines = Object.keys(LABELS)
     .filter((k) => fields[k] && k !== "message")
     .map((k) => `${LABELS[k]}: ${fields[k]}`);
