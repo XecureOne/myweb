@@ -1,4 +1,4 @@
-// Sends contact and booking requests to the leads Worker (worker/ in this repo).
+// Sends contact, booking and sign-up requests to the leads Worker (worker/ in this repo).
 // If the Worker isn't configured or can't be reached, the visitor's email app opens with the request filled
 // in, so a lead is never silently lost.
 
@@ -9,7 +9,9 @@ export const LEADS_EMAIL = "support@xecureone.com";
 const LABELS = {
   name: "Name",
   email: "Email",
-  company: "Company type",
+  company: "Company",
+  institution: "College or company",
+  product: "Product",
   location: "Location",
   purpose: "Purpose",
   when: "Preferred time",
@@ -17,7 +19,7 @@ const LABELS = {
 };
 
 /**
- * @param {"contact" | "booking"} kind
+ * @param {"contact" | "booking" | "newsletter" | "early_access" | "notify" | "training"} kind
  * @param {Record<string, string>} fields
  * @param {string} [turnstileToken]
  * @returns {Promise<"sent" | "email-app">}
@@ -46,8 +48,18 @@ export async function sendLead(kind, fields, turnstileToken = "") {
 
 export class LeadError extends Error {}
 
+// The same subject lines the Worker uses (worker/src/handler.js), so the inbox can filter either way.
+const SUBJECTS = {
+  contact: "Website enquiry",
+  booking: "Consultation request",
+  newsletter: "Newsletter sign-up",
+  early_access: "VaptPal early access",
+  notify: "Notify me",
+  training: "Training enquiry",
+};
+
 function openEmailApp(kind, fields) {
-  const subject = kind === "booking" ? "Consultation request" : "Website enquiry";
+  const subject = SUBJECTS[kind] || "Website enquiry";
   const body = Object.entries(fields)
     .filter(([, v]) => v)
     .map(([k, v]) => `${LABELS[k] || k}: ${v}`)

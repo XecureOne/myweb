@@ -52,11 +52,20 @@ for (const [path, file] of files) {
     fail(`${path}: wrong or missing canonical`);
   }
 
-  // 3. Search data.
-  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  // 3. Search data: each block parses, the page has the blocks it lists, and FAQ data matches the visible FAQ.
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (blocks.length !== (info.structuredData || []).length) {
+    fail(`${path}: ${blocks.length} JSON-LD blocks, expected ${(info.structuredData || []).length}`);
+  }
+  for (const [, json] of blocks) {
     try {
       const data = JSON.parse(json);
-      if (!data["@context"]) fail(`${path}: JSON-LD without @context`);
+      if (data["@context"] !== "https://schema.org" || !data["@type"]) fail(`${path}: JSON-LD without @context or @type`);
+      if (data["@type"] === "FAQPage") {
+        const shown = [...app.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((m) => text(m[1]).trim());
+        const listed = data.mainEntity.map((q) => q.name);
+        if (JSON.stringify(shown) !== JSON.stringify(listed)) fail(`${path}: FAQ search data doesn't match the questions on the page`);
+      }
     } catch (e) {
       fail(`${path}: JSON-LD does not parse (${e.message})`);
     }

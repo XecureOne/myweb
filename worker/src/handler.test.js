@@ -97,3 +97,54 @@ test("formats a readable email", () => {
   assert.equal(subject, "Website enquiry: Asha");
   assert.match(text, /^Name: Asha\nEmail: asha@example.com\n\nMessage:\nNeed a pentest/);
 });
+
+test("accepts each sign-up kind with only its required fields", async () => {
+  const leads = [
+    { kind: "newsletter", fields: { email: "asha@example.com" } },
+    { kind: "early_access", fields: { name: "Asha", email: "asha@example.com", company: "Acme" } },
+    { kind: "notify", fields: { email: "asha@example.com", product: "CompliancePal" } },
+    { kind: "notify", fields: { email: "asha@example.com", product: "New products" } },
+    { kind: "training", fields: { name: "Asha", email: "asha@example.com", institution: "PSG Polytechnic College" } },
+  ];
+  for (const lead of leads) {
+    const d = deps();
+    assert.equal((await handle(req(lead), env, d)).status, 200, lead.kind);
+    assert.equal(d.sent.length, 1, lead.kind);
+  }
+});
+
+test("refuses sign-ups missing a required field", async () => {
+  for (const lead of [
+    { kind: "newsletter", fields: {} },
+    { kind: "early_access", fields: { email: "asha@example.com" } },
+    { kind: "notify", fields: { email: "asha@example.com" } },
+    { kind: "training", fields: { name: "Asha", email: "asha@example.com" } },
+  ]) {
+    const d = deps();
+    assert.equal((await handle(req(lead), env, d)).status, 400, lead.kind);
+    assert.equal(d.sent.length, 0, lead.kind);
+  }
+});
+
+test("only lets people ask to hear about real products", async () => {
+  const d = deps();
+  const res = await handle(req({ kind: "notify", fields: { email: "asha@example.com", product: "FREE MONEY" } }), env, d);
+  assert.equal(res.status, 400);
+  assert.equal(d.sent.length, 0);
+});
+
+test("gives every kind its own subject line", () => {
+  const f = { name: "Asha", email: "asha@example.com", product: "CompliancePal", institution: "PSG Polytechnic College" };
+  const subjects = ["contact", "booking", "newsletter", "early_access", "notify", "training"].map(
+    (kind) => formatLead({ kind, fields: f }).subject
+  );
+  assert.deepEqual(subjects, [
+    "Website enquiry: Asha",
+    "Consultation request: Asha",
+    "Newsletter sign-up: asha@example.com",
+    "VaptPal early access: Asha",
+    "Notify me: CompliancePal: asha@example.com",
+    "Training enquiry: PSG Polytechnic College",
+  ]);
+  assert.ok(!subjects.some((s) => s.includes("undefined")));
+});

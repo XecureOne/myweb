@@ -1,0 +1,46 @@
+[
+  {
+    "q": "What is VAPT?",
+    "a": "VAPT stands for vulnerability assessment and penetration testing. The vulnerability assessment lists the weaknesses in your web app, mobile app, API, network or cloud; the penetration test then tries to exploit them, like a real attacker would, to prove which ones are actually dangerous."
+  },
+  {
+    "q": "What is the difference between vulnerability assessment and penetration testing?",
+    "a": "A vulnerability assessment is broad: it finds and lists as many weaknesses as possible, mostly with tools. A penetration test is deep: a certified tester manually exploits the weaknesses to show real impact, such as reading customer data. XecureOne does both in one engagement."
+  },
+  {
+    "q": "How much does VAPT cost in India?",
+    "a": "It depends on scope: the number of pages, API endpoints, user roles and environments. A single web application is usually quoted at a fixed price after a free 30-minute scoping call. XecureOne gives you the price in writing before any testing starts, with the retest included."
+  },
+  {
+    "q": "How long does a VAPT take?",
+    "a": "A typical web application takes 3 to 5 working days of testing. Because every finding is ranked by VaptPal as we go, the report is ready within 24 hours of testing ending, not weeks later. Critical issues are reported the same day they are found."
+  },
+  {
+    "q": "What do you need from us to start?",
+    "a": "A signed scope and authorisation, test accounts for each user role, the URLs, apps or IP ranges in scope, and a contact person. For mobile apps, a build (APK or IPA). We send a one-page checklist after the scoping call."
+  },
+  {
+    "q": "Will the report be accepted for ISO 27001, SOC 2 or a customer security review?",
+    "a": "Yes. The report maps findings to OWASP and to the controls your auditor asks about, includes an executive summary for management, and after the free retest you get a clean retest report to share with auditors or customers."
+  },
+  {
+    "q": "Is XecureOne CERT-In empanelled?",
+    "a": "XecureOne has applied for CERT-In empanelment. Until it is granted, our testing and reports follow CERT-In's guidelines and are accepted for ISO 27001, SOC 2 and customer security reviews. If your regulator specifically requires an empanelled auditor, tell us on the scoping call."
+  },
+  {
+    "q": "Is testing safe for our live systems?",
+    "a": "Yes. We agree test windows and rules in advance, avoid destructive tests on production unless you approve them, and stop immediately if anything looks unstable. Many clients give us a staging copy instead."
+  },
+  {
+    "q": "What is VaptPal and why does it matter for my report?",
+    "a": "VaptPal is XecureOne's own tool. It merges duplicate findings and ranks every issue using CISA's list of vulnerabilities attackers are actively exploiting and the EPSS exploit-likelihood score, so your report opens with the few issues to fix now instead of a long unsorted list."
+  },
+  {
+    "q": "What is CompliancePal?",
+    "a": "CompliancePal is XecureOne's next product, for compliance readiness: it will track ISO 27001, SOC 2 and DPDP Act controls and evidence in one place, alongside the findings VaptPal ranks. Sign up on this page to hear when it launches."
+  },
+  {
+    "q": "Do you run cybersecurity workshops for colleges?",
+    "a": "Yes. XecureOne has trained 600+ students across 9 colleges in Kerala, Tamil Nadu and Andhra Pradesh with hands-on labs in web hacking, bug bounty and secure coding. Colleges can book a workshop through the training page."
+  }
+]

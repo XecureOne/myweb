@@ -4,6 +4,7 @@ import { ToastContainer } from "react-toastify";
 import pagesMeta from "./pages-meta.json";
 import SiteHeader, { Announcement } from "./Components/SiteHeader";
 import SiteFooter from "./Components/SiteFooter";
+import { Newsletter, SignupProvider } from "./Components/Signup";
 
 // Every page is listed once, in pages-meta.json, with its module. The router, the build-time
 // pre-renderer and scripts/pages.mjs all read that list.
@@ -30,7 +31,7 @@ function usePageChange() {
 export default function App() {
   usePageChange();
   return (
-    <>
+    <SignupProvider>
       <a className="skip" href="#main">Skip to content</a>
       <Announcement />
       <SiteHeader />
@@ -44,8 +45,9 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <Newsletter />
       <SiteFooter />
       <ToastContainer position="top-center" autoClose={3000} hideProgressBar closeButton={false} theme="dark" />
-    </>
+    </SignupProvider>
   );
 }

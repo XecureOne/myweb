@@ -11,6 +11,7 @@ const dist = join(root, "dist");
 const meta = JSON.parse(readFileSync(join(root, "src/pages-meta.json"), "utf8"));
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 const shell = readFileSync(join(dist, "index.html"), "utf8");
+const faq = JSON.parse(readFileSync(join(root, "src/content/faq.json"), "utf8"));
 const { render } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 
 // GitHub Pages serves folder pages at "/path/" (it redirects "/path" there), so that is the canonical address.
@@ -41,7 +42,19 @@ function assetsFor(module) {
   ];
 }
 
-async function page(path, { title, description, module }, { noindex = false, url = path } = {}) {
+// Search data (JSON-LD) a page lists under "structuredData" in pages-meta.json.
+const STRUCTURED = {
+  organization: () => meta.organization,
+  faq: () => ({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  }),
+};
+// "<" is escaped so no text inside the data can close the script tag.
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
+async function page(path, { title, description, module, structuredData = [] }, { noindex = false, url = path } = {}) {
   const canonical = pageUrl(path);
   const tags = [
     `<title>${esc(title)}</title>`,
@@ -54,6 +67,10 @@ async function page(path, { title, description, module }, { noindex = false, url
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${meta.site}${meta.defaultImage}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    ...structuredData.map((name) => {
+      if (!STRUCTURED[name]) throw new Error(`${path}: unknown structuredData "${name}"`);
+      return jsonLd(STRUCTURED[name]());
+    }),
   ].join("\n    ");
   // After the main stylesheet, in the same order the browser would add them when the page loads its module.
   const assets = assetsFor(module).join("\n    ");
