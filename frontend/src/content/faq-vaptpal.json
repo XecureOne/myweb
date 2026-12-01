@@ -1,0 +1,26 @@
+[
+  {
+    "q": "What does VaptPal do?",
+    "a": "VaptPal imports results from Nessus, OpenVAS, Burp Suite, OWASP ZAP and Trivy, merges the duplicates that more than one scanner reports, and ranks every finding as Fix now, Fix soon, Plan or Track, each with a plain-English reason. It writes a client-ready HTML report and a JSON file of the findings."
+  },
+  {
+    "q": "How does VaptPal decide what to fix first?",
+    "a": "Actively exploited issues come first. VaptPal checks each finding against CISA's Known Exploited Vulnerabilities list and FIRST's EPSS exploit-likelihood score, and weighs them by whether the host faces the internet. Every ranked finding says why, for example \"Actively exploited (CISA KEV since 10 Dec 2021)\"."
+  },
+  {
+    "q": "Does VaptPal scan my systems?",
+    "a": "No. VaptPal never scans anyone. It only reads results from tools you already run under your own authorisation."
+  },
+  {
+    "q": "Does it need an internet connection?",
+    "a": "Only to download the public CISA KEV and EPSS data. VaptPal saves a copy, and its offline mode ranks findings using that saved copy, so it also works on machines without internet access."
+  },
+  {
+    "q": "Can VaptPal block a release in CI?",
+    "a": "Yes. Run it after your scanner in the pipeline with --fail-on fix-now, and the build stops when a container or app has an actively exploited vulnerability."
+  },
+  {
+    "q": "Who is VaptPal for?",
+    "a": "XecureOne clients get it with every VAPT: each report we deliver is ranked by VaptPal. Security teams and VAPT firms can run it on their own scanner output, and early access is open now."
+  }
+]

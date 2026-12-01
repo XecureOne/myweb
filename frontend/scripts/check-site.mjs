@@ -1,9 +1,10 @@
 // Checks the built site in dist/ (run after `npm run build`; CI runs it on every PR):
 //  1. every page is pre-rendered: its HTML has the header, footer, an <h1> and real text, without JavaScript;
 //  2. every page has its own title and canonical address, and 404.html is noindex;
-//  3. any search data (JSON-LD) parses;
-//  4. every link inside the site points to a page or file that exists;
-//  5. JavaScript stays within its size budget.
+//  3. search data (JSON-LD) parses, every page has the business details and inner pages their breadcrumbs;
+//  4. every link inside the site points to a page or file that exists, never to an old (forwarded) address;
+//  5. every old address has its forwarding page;
+//  6. JavaScript stays within its size budget.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,9 +58,11 @@ for (const [path, file] of files) {
   if (blocks.length !== (info.structuredData || []).length) {
     fail(`${path}: ${blocks.length} JSON-LD blocks, expected ${(info.structuredData || []).length}`);
   }
+  const types = [];
   for (const [, json] of blocks) {
     try {
       const data = JSON.parse(json);
+      types.push(data["@type"]);
       if (data["@context"] !== "https://schema.org" || !data["@type"]) fail(`${path}: JSON-LD without @context or @type`);
       if (data["@type"] === "FAQPage") {
         const shown = [...app.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((m) => text(m[1]).trim());
@@ -69,6 +72,10 @@ for (const [path, file] of files) {
     } catch (e) {
       fail(`${path}: JSON-LD does not parse (${e.message})`);
     }
+  }
+  if (path !== "/404") {
+    if (!types.includes(meta.organization["@type"])) fail(`${path}: no business details (organization) in search data`);
+    if (path !== "/" && !types.includes("BreadcrumbList")) fail(`${path}: no breadcrumbs in search data`);
   }
 
   // 4. Internal links.
@@ -80,10 +87,25 @@ for (const [path, file] of files) {
       (existsSync(target) && statSync(target).isFile()) ||
       existsSync(join(target, "index.html"));
     if (!ok) fail(`${path}: link to ${href} goes nowhere`);
+    const bare = clean.replace(/\/+$/, "");
+    if (meta.redirects[bare]) fail(`${path}: links to old address ${href}; link to ${meta.redirects[bare]}/ instead`);
   }
 }
 
-// 5. JavaScript budget.
+// 5. Forwarding pages at the old addresses.
+for (const [from, to] of Object.entries(meta.redirects)) {
+  const file = join(dist, from.slice(1), "index.html");
+  if (!existsSync(file)) {
+    fail(`${from}: forwarding page missing`);
+    continue;
+  }
+  const html = readFileSync(file, "utf8");
+  if (!html.includes(`<link rel="canonical" href="${meta.site}${to}/"`)) fail(`${from}: forwarding page doesn't point to ${to}/`);
+  if (!html.includes('name="robots" content="noindex"')) fail(`${from}: forwarding page not noindex`);
+  if (!existsSync(join(dist, to.slice(1), "index.html"))) fail(`${from}: forwards to ${to}/, which doesn't exist`);
+}
+
+// 6. JavaScript budget.
 const entry = readFileSync(join(dist, "index.html"), "utf8").match(/<script type="module" crossorigin src="\/(assets\/[^"]+\.js)"/);
 if (!entry) fail("index.html: main script not found");
 for (const f of readdirSync(join(dist, "assets")).filter((f) => f.endsWith(".js"))) {
@@ -96,4 +118,6 @@ if (problems.length) {
   console.error(`Site check failed:\n- ${problems.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`Site check passed: ${files.length} pages pre-rendered, links resolve, JavaScript within budget.`);
+console.log(
+  `Site check passed: ${files.length} pages pre-rendered, links resolve, ${Object.keys(meta.redirects).length} old addresses forward, JavaScript within budget.`
+);

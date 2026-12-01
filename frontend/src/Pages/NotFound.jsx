@@ -1,31 +1,28 @@
-import React from "react";
 import { Link } from "react-router-dom";
+import { PageHero, Related } from "../Components/blocks";
 
 export default function NotFound() {
   return (
-    <>
-      <div
-        style={{
-          minHeight: "70vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "1rem",
-          padding: "8rem 1.5rem 4rem",
-          textAlign: "center",
-        }}
+    <div className="page">
+      <PageHero
+        kicker="404"
+        title="Page not found"
+        lead="This page doesn't exist or has moved. Try one of the pages below, or get in touch and we'll point you to the right place."
       >
-        <h1 style={{ fontSize: "clamp(2rem, 6vw, 3.5rem)", margin: 0 }}>Page not found</h1>
-        <p style={{ maxWidth: "32rem", margin: 0 }}>
-          This page doesn't exist or has moved. Try the home page, or get in touch and we'll point you to the
-          right place.
-        </p>
-        <p style={{ display: "flex", gap: "1.5rem", margin: 0 }}>
-          <Link to="/">Home</Link>
-          <Link to="/contact">Contact</Link>
-        </p>
-      </div>
-    </>
+        <Link className="pill" to="/">
+          Go to the home page →
+        </Link>
+        <Link className="ul" to="/contact/">
+          Contact us
+        </Link>
+      </PageHero>
+      <Related
+        links={[
+          ["/services/vapt/", "VAPT services", "Web, mobile, API, network and cloud"],
+          ["/products/vaptpal/", "VaptPal", "Vulnerability prioritisation"],
+          ["/training/", "Labs & Training", "Workshops for colleges and teams"],
+        ]}
+      />
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 // After the client and server builds: write every page's own HTML file with its full pre-rendered text,
 // its title, description and share preview, and links to that page's CSS and JavaScript (so nothing flashes
 // unstyled). GitHub Pages then answers 200 (not 404) and search engines read each page without running
-// JavaScript. Also writes 404.html and sitemap.xml.
+// JavaScript. Also writes 404.html, sitemap.xml and a forwarding page at each old address.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -11,11 +11,11 @@ const dist = join(root, "dist");
 const meta = JSON.parse(readFileSync(join(root, "src/pages-meta.json"), "utf8"));
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 const shell = readFileSync(join(dist, "index.html"), "utf8");
-const faq = JSON.parse(readFileSync(join(root, "src/content/faq.json"), "utf8"));
+const { crumbsFor, slash } = await import(pathToFileURL(join(root, "src/lib/crumbs.js")).href);
 const { render } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 
 // GitHub Pages serves folder pages at "/path/" (it redirects "/path" there), so that is the canonical address.
-const pageUrl = (path) => meta.site + (path === "/" ? "/" : `${path}/`);
+const pageUrl = (path) => meta.site + slash(path);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const TITLE = "<title>XecureOne</title>";
@@ -43,18 +43,43 @@ function assetsFor(module) {
 }
 
 // Search data (JSON-LD) a page lists under "structuredData" in pages-meta.json.
+const ORG = { "@id": meta.organization["@id"] };
+const faqFor = (info) => JSON.parse(readFileSync(join(root, `src/content/${info.faq || "faq"}.json`), "utf8"));
 const STRUCTURED = {
   organization: () => meta.organization,
-  faq: () => ({
+  breadcrumbs: (path) => ({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbsFor(path, meta.pages).map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: pageUrl(c.path) })),
+  }),
+  faq: (path, info) => ({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    mainEntity: faqFor(info).map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  }),
+  service: (path, info) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    ...info.service,
+    url: pageUrl(path),
+    provider: ORG,
+    areaServed: info.areaServed || "India",
+  }),
+  software: (path, info) => ({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "VaptPal",
+    applicationCategory: "SecurityApplication",
+    description: info.description,
+    url: pageUrl(path),
+    publisher: ORG,
   }),
 };
 // "<" is escaped so no text inside the data can close the script tag.
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-async function page(path, { title, description, module, structuredData = [] }, { noindex = false, url = path } = {}) {
+async function page(path, info, { noindex = false, url = path } = {}) {
+  const { title, description, module, structuredData = [] } = info;
   const canonical = pageUrl(path);
   const tags = [
     `<title>${esc(title)}</title>`,
@@ -69,7 +94,7 @@ async function page(path, { title, description, module, structuredData = [] }, {
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...structuredData.map((name) => {
       if (!STRUCTURED[name]) throw new Error(`${path}: unknown structuredData "${name}"`);
-      return jsonLd(STRUCTURED[name]());
+      return jsonLd(STRUCTURED[name](path, info));
     }),
   ].join("\n    ");
   // After the main stylesheet, in the same order the browser would add them when the page loads its module.
@@ -91,6 +116,30 @@ for (const [path, info] of Object.entries(meta.pages)) {
 // Unknown addresses: GitHub Pages serves 404.html with a real 404 status; the app shows "Page not found".
 writeFileSync(join(dist, "404.html"), await page("/404", meta.notFound, { noindex: true, url: "/404" }));
 
+// Old addresses: GitHub Pages can't send a real 301, so each gets a tiny page that forwards at once and tells
+// search engines where the page lives now (canonical). Cloudflare redirect rules can add true 301s on top.
+const forward = (to) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>This page has moved · XecureOne</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="${pageUrl(to)}" />
+    <meta http-equiv="refresh" content="0; url=${slash(to)}" />
+    <script>location.replace(${JSON.stringify(slash(to))} + location.hash)</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="${slash(to)}">${pageUrl(to)}</a>.</p>
+  </body>
+</html>
+`;
+for (const [from, to] of Object.entries(meta.redirects)) {
+  if (!meta.pages[to]) throw new Error(`redirect ${from}: no page ${to}`);
+  if (meta.pages[from]) throw new Error(`redirect ${from}: that address is also a page`);
+  mkdirSync(join(dist, from.slice(1)), { recursive: true });
+  writeFileSync(join(dist, from.slice(1), "index.html"), forward(to));
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = Object.keys(meta.pages)
   .map((p) => `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod></url>`)
@@ -103,4 +152,6 @@ writeFileSync(
 // The manifest is a build detail; don't publish it.
 rmSync(join(dist, ".vite"), { recursive: true, force: true });
 
-console.log(`pages: ${Object.keys(meta.pages).length} pre-rendered HTML files, 404.html and sitemap.xml written`);
+console.log(
+  `pages: ${Object.keys(meta.pages).length} pre-rendered HTML files, ${Object.keys(meta.redirects).length} forwarding pages, 404.html and sitemap.xml written`
+);

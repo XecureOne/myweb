@@ -1,6 +1,14 @@
 /* XecureOne design tokens and the shared frame (announcement, header, footer).
    Values come from the approved preview, mockups/home-v10.html. Page sections arrive in PR 3 and PR 4. */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   --bg: #141414;
   --bg-2: #1b1b1b;
@@ -22,6 +30,9 @@
 
 html {
   scroll-behavior: auto;
+}
+body {
+  overflow-x: hidden;
 }
 body {
   margin: 0;
