@@ -37,6 +37,10 @@ jobs:
         working-directory: frontend
         run: npm audit --omit=dev --audit-level=high
 
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+
       - name: Build
         working-directory: frontend
         env:
@@ -44,13 +48,14 @@ jobs:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
         run: npm run build
 
-      - name: Check every page and the sitemap were written
+      - name: Check every page is pre-rendered, links resolve, JavaScript within budget
+        working-directory: frontend
+        run: npm run check
+
+      - name: Check the sitemap and domain files, and no localhost addresses
         working-directory: frontend/dist
         run: |
           test -f CNAME && test -f 404.html && test -f sitemap.xml && test -f robots.txt
-          for p in about contact PenTesting SecureCodeReview CyberSecurityTraining; do
-            grep -q '<link rel="canonical"' "$p/index.html" || { echo "missing $p"; exit 1; }
-          done
           ! grep -rqE "localhost:[0-9]+" --include=*.js --include=*.html .   # the old site sent its forms to localhost:5000
 
       - uses: actions/upload-artifact@v4

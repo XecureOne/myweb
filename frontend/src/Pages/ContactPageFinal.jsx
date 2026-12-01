@@ -1,17 +1,13 @@
 import React from "react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
+import "../Styles/Aboutpage.css"; // shared hero styles (.ap-first-section)
 import "../Styles/ContactPageFinal.css";
-import { gsap } from "gsap";
 import { sendLead, LeadError, LEADS_EMAIL } from "../lib/leads";
 import Turnstile from "../Components/Turnstile";
 import { VscArrowCircleUp } from "react-icons/vsc";
 import GetSecured from "../Components/GetSecured";
-import Footer from "../Components/Footer";
-import Transition from "./Transition";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-gsap.registerPlugin(ScrollTrigger);
 
 function ContactPageFinal() {
   const navigate = useNavigate();
@@ -56,25 +52,10 @@ function ContactPageFinal() {
       setLoading(false);
     }
   };
-  //  landing page aimation
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        ease: "ease",
-        display: "none",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
 
   return (
     <div>
       <div className="content-contact">
-        <div className="about-page-fixed"></div>
         <div className="contactpage-overall-container">
           <div className="cp-first-section ap-first-section">
             <div className="pages-circle">
@@ -278,11 +259,10 @@ function ContactPageFinal() {
           </div>
         </div>
         <div className="cp-fourth-section">
-          <Footer />
         </div>
       </div>
     </div>
   );
 }
 
-export default Transition(ContactPageFinal);
+export default ContactPageFinal;

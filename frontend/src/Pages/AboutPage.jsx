@@ -1,14 +1,10 @@
 import React from "react";
 import "../Styles/Aboutpage.css";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { GoPlus, GoX } from "react-icons/go";
-import Transition from "./Transition";
-import { gsap } from "gsap";
 import { useNavigate } from "react-router-dom";
 import WhyChooseUs from "../Components/WhyChooseUs";
 import GetSecured from "../Components/GetSecured";
-import Footer from "../Components/Footer";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import trust from "../assets/Trust.png";
 import Confidentiality from "../assets/Confidential.png";
 import integrity from "../assets/Integrity.png";
@@ -42,7 +38,6 @@ const faqData = [
       "Yes, we offer comprehensive post-assessment support to all our clients, ensuring they receive the best possible support.",
   },
 ];
-gsap.registerPlugin(ScrollTrigger);
 
 function AboutPage() {
   const [expandedIndex, setExpandedIndex] = useState(null);
@@ -51,25 +46,10 @@ function AboutPage() {
   const toggleStep = (index) => {
     setExpandedIndex((prev) => (prev === index ? null : index));
   };
-  // HomePage animate
-  useEffect(() => {
-    let ctxs = gsap.context(() => {
-      const tla = gsap.timeline();
-
-      tla.to(".about-page-fixed", {
-        opacity: 0,
-        duration: 0.5,
-        display: "none",
-        ease: "ease",
-      });
-    });
-    return () => ctxs.revert();
-  }, []);
 
   return (
     <div>
       <div className="content-about">
-        <div className="about-page-fixed"></div>
         <div className="aboutpage-overall-container">
           <div className="ap-first-section">
             <div className="pages-circle">
@@ -172,7 +152,7 @@ function AboutPage() {
                 <p>Our Mission</p>
               </div>
               <div className="custom-box">
-                <div class="wrap-box"></div>
+                <div className="wrap-box"></div>
                 <p>
                   "Our mission is to safeguard the digital world with precision,
                   intelligence, and trust. We deliver cutting-edge cybersecurity
@@ -187,7 +167,7 @@ function AboutPage() {
                 <p>Our Vision</p>
               </div>
               <div className="custom-box">
-                <div class="wrap-box"></div>
+                <div className="wrap-box"></div>
                 <p>
                   "We envision a world where cybersecurity is seamless,
                   intelligent, and empowering. We strive to redefine digital
@@ -394,11 +374,10 @@ function AboutPage() {
           </div>
         </div>
         <div className="ap-last-section footer-section">
-          <Footer />
         </div>
       </div>
     </div>
   );
 }
 
-export default Transition(AboutPage);
+export default AboutPage;
