@@ -1,12 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&display=swap");
-
-@font-face {
-  font-family: "Sailec";
-  src: url("/fonts/Sailec-Bold.ttf") format("truetype");
-  font-weight: bold;
-  font-style: normal;
-}
 
 * {
   padding: 0;
@@ -35,7 +26,7 @@ body {
 }
 
 body {
-  background-color: #000236;
+  background-color: #141414;
   color: white;
   font-family: var(--font-family-primary);
   overflow-x: hidden;
@@ -49,15 +40,15 @@ html {
   overflow-x: hidden;
 }
 :root {
-  --bg-color: #00021f;
-  --purple-color: #8d8dda;
-  --lightGreen-color: #abd9d9;
+  --bg-color: #141414;
+  --purple-color: #8c7cff;
+  --lightGreen-color: #a99cff;
 
   --whitetext-color: rgb(255, 255, 255);
   --greySubText-color: #cccc;
   --black-color: rgb(0, 0, 0);
-  --font-family-primary: "DM Sans", sans-serif;
-  --font-family-secondary: "Inter", sans-serif;
+  --font-family-primary: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-family-secondary: "Plus Jakarta Sans", Arial, sans-serif;
 
   /* --text-color: #ffffff;
   --text-faded: #a3a1f7;
@@ -72,7 +63,7 @@ html {
 body.light-theme .title-tag
 {
   color: rgb(11, 11, 11);
-  background-color: #cfa2f749;
+  background-color: #a99cff49;
 
 }
 
@@ -96,7 +87,7 @@ body.light-theme .title-tag
   position: absolute;
   inset: 0;
   padding: 2px;
-  background: linear-gradient(90deg, #cfa2f7f5, #ffffff00 60%);
+  background: linear-gradient(90deg, #a99cfff5, #ffffff00 60%);
   border-radius: inherit;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -113,14 +104,14 @@ body.light-theme .title-tag
   bottom: 0px;
   background: linear-gradient(
     45deg,
-    rgba(207, 162, 247, 0.4) 0%,
+    rgba(169, 156, 255, 0.4) 0%,
     rgba(255, 255, 255, 0)
   );
   border-radius: 20px;
   z-index: -1;
 }
 .blue-tag::before {
-  background: linear-gradient(90deg, #9696ee, #ffffff00 60%);
+  background: linear-gradient(90deg, #8c7cff, #ffffff00 60%);
 }
 .blue-tag::after {
   background: linear-gradient(
@@ -141,7 +132,7 @@ body.light-theme .title-tag
   left: -60px;
   width: 300px;
   height: 300px;
-  background: #abd9d9;
+  background: #a99cff;
   animation-delay: 0s;
   opacity: 0.4;
   filter: blur(80px);
@@ -154,7 +145,7 @@ body.light-theme .title-tag
   right: -60px;
   width: 220px;
   height: 350px;
-  background: #8d8dda;
+  background: #8c7cff;
   animation-delay: 5s;
   opacity: 0.3;
   animation: floatCircle2 10s infinite ease-in-out;
@@ -166,7 +157,7 @@ body.light-theme .title-tag
   width: 400px;
   height: 200px;
   filter: blur(90px);
-  background: #d0a2f7;
+  background: #a99cff;
   /* animation-delay: 10s; */
   opacity: 0.6;
   animation: floatCircle3 10s infinite ease-in-out;
@@ -246,7 +237,7 @@ body.light-theme .title-tag
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: #000235;
+  background-color: #141414;
   transform-origin: left;
   /* z-index:-1000 ; */
 }
@@ -257,7 +248,7 @@ body.light-theme .title-tag
    left: 0;
    width: 100%;
    height: 100Vh;
-   background-color: #000235;
+   background-color: #141414;
    transform-origin:bottom;
 } */
 
@@ -307,7 +298,7 @@ body.light-theme .title-tag
 .preloader .title .outro-title .circle-logo {
   width: 60px;
   height: 60px;
-  background-color: #8d8dda;
+  background-color: #8c7cff;
   border-radius: 50%;
   color: black;
   display: flex;

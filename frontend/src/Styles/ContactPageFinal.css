@@ -19,7 +19,7 @@ body.light-theme ::placeholder {
   color: rgb(105, 105, 105);
 }
 body.light-theme  .c-circle-bg-3 {
-  background: #cfa2f7;
+  background: #a99cff;
   opacity: 0.5;
 }
 body.light-theme  .c-circle-bg-4 {
@@ -43,7 +43,7 @@ body.light-theme  .c-circle-bg-4 {
   right: 0px;
   width: 1000px;
   height: 300px;
-  background: #cfa2f7;
+  background: #a99cff;
   opacity: 0.35;
   filter: blur(100px);
   z-index: -900;
@@ -54,7 +54,7 @@ body.light-theme  .c-circle-bg-4 {
   left: -200px;
   width: 1000px;
   height: 300px;
-  background: #9696ee;
+  background: #8c7cff;
   opacity: 0.2;
   border-radius: 50%;
   filter: blur(100px);
@@ -128,7 +128,7 @@ body.light-theme  .c-circle-bg-4 {
   position: absolute;
   inset: 0;
   padding: 1px;
-  background: linear-gradient(0deg, #8d8dda, #ffffff00 60%);
+  background: linear-gradient(0deg, #8c7cff, #ffffff00 60%);
   border-radius: inherit;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -145,7 +145,7 @@ body.light-theme  .c-circle-bg-4 {
   bottom: 0px;
   background: linear-gradient(
     0deg,
-    rgba(207, 162, 247, 0.6) 10%,
+    rgba(169, 156, 255, 0.6) 10%,
     rgba(0, 0, 0, 0.3)
   );
   border-radius: 20px;
@@ -224,25 +224,25 @@ body.light-theme  .c-circle-bg-4 {
 }
 .contact-right .right-box1 .boxs-inside 
 {
-      background-image: url("../assets/Linkedin.png");
+      background-image: linear-gradient(135deg, #2a2a2a, #1b1b1b); /* was an AI-generated image */
       background-position: center;
       background-size: cover;
 }
 .contact-right .right-box2 .boxs-inside 
 {
-      background-image: url("../assets/Whatsapp.png");
+      background-image: linear-gradient(135deg, #2a2a2a, #1b1b1b); /* was an AI-generated image */
       background-position: center;
       background-size: cover;
 }
 .contact-right .right-box3 .boxs-inside 
 {
-      background-image: url("../assets/Instagram.png");
+      background-image: linear-gradient(135deg, #2a2a2a, #1b1b1b); /* was an AI-generated image */
       background-position: center;
       background-size: cover;
 }
 .contact-right .right-box2 .boxs-inside 
 {
-      background-image: url("../assets/Whatsapp.png");
+      background-image: linear-gradient(135deg, #2a2a2a, #1b1b1b); /* was an AI-generated image */
       background-position: center;
       background-size: cover;
 }

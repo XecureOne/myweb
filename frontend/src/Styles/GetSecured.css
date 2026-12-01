@@ -57,7 +57,7 @@ body.light-theme .get-secured-content .bookconsult-button
   left: -60px;
   width: 400px;
   height: 300px;
-  background:  #ABD9D9;
+  background:  #a99cff;
   opacity: 0.3;
   filter: blur(80px);
 }
@@ -67,7 +67,7 @@ body.light-theme .get-secured-content .bookconsult-button
   right: -50px;
   width: 220px;
   height: 300px;
-  background: #8d8dda;
+  background: #8c7cff;
   animation-delay: 3s;
   opacity: 0.3;
   filter: blur(70px);
@@ -149,7 +149,7 @@ body.light-theme .get-secured-content .bookconsult-button
   border-radius: 15px;
   /* height: 650px; */
   width: 80%;
-  color: #000235;
+  color: #141414;
   position: relative;
   animation: fadeIn 0.3s ease-in-out;
 }
@@ -160,7 +160,7 @@ body.light-theme .get-secured-content .bookconsult-button
      position: absolute;
      top: 10px;
      right: 10px;
-     background-color: #000235;
+     background-color: #141414;
      color: white;
      border-radius: 50%;
      display: flex;
@@ -636,4 +636,37 @@ label {
     font-size: 16px;
 }
 
+}
+
+/* PR 2: the Lottie animation was replaced by a short "what happens next" list. */
+.popup-content .popup-flex {
+  justify-content: space-between;
+  gap: 40px;
+}
+.popup-content {
+  color-scheme: light; /* the pop-up is white, so form controls use their light look */
+}
+.popup-left {
+  flex: 1;
+  padding-left: 60px;
+  color: #3a3a3a;
+}
+.popup-left h3 {
+  color: #111;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.popup-left ul {
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .popup-content .popup-flex {
+    flex-direction: column;
+  }
+  .popup-left {
+    padding: 0 30px;
+  }
 }

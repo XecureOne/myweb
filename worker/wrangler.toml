@@ -1,0 +1,15 @@
+# Leads Worker: receives the website's contact and booking forms and emails them to you.
+# Setup steps are in README.md. Nothing here is secret: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET and
+# TURNSTILE_SECRET are set with `npx wrangler secret put <NAME>`, never written in this file.
+name = "xecureone-leads"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Serve the Worker on the company domain (the zone is already on Cloudflare).
+routes = [{ pattern = "forms.xecureone.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://xecureone.com,https://www.xecureone.com"
+# The Microsoft 365 mailbox the email is sent from (a shared mailbox is fine; it needs no licence).
+FROM_ADDRESS = "forms@xecureone.com"
+TO_ADDRESS = "support@xecureone.com"
