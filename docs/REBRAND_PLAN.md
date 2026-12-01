@@ -1,6 +1,6 @@
 # XecureOne rebrand plan: building the approved design
 
-Status: **v2, approved by the founder on 2026-12-01.** PR 2 (Foundation) is built on this plan.
+Status: **v2, approved by the founder on 2026-12-01.** PRs 2 (Foundation), 3 (Homepage) and 4 (Inner pages) are built on this plan.
 
 Version 1 of this plan (approved) covered the fixes; they are done in PR 1 (XecureOne/myweb#1): working forms, a separate HTML file per page, sitemap, faster load, auto deploy. This version covers building the new design.
 

@@ -101,13 +101,13 @@ export default function SiteHeader() {
               />
             ))}
           </ul>
-          <Link className="pill sm mobile-only" to="/contact/" onClick={close}>
+          <Link className="pill sm mobile-only" to="/contact/#book" onClick={close}>
             Book a consultation
           </Link>
         </nav>
         <div className="right">
           <Link className="acct" to="/contact/">Contact us</Link>
-          <Link className="pill sm" to="/contact/">Book a consultation</Link>
+          <Link className="pill sm" to="/contact/#book">Book a consultation</Link>
           <button
             type="button"
             className="burger"

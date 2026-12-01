@@ -2,8 +2,8 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import "./App.css";
 import "./theme/site.css";
+import "./theme/sections.css";
 
 const root = document.getElementById("root");
 const app = (

@@ -11,61 +11,186 @@
         "faq"
       ]
     },
+    "/products": {
+      "title": "XecureOne Products: VaptPal and CompliancePal",
+      "description": "Security products that show what matters first: VaptPal ranks scanner findings by real-world exploitation; CompliancePal for ISO 27001 and SOC 2 is coming soon.",
+      "module": "./Pages/Products/ProductsHub.jsx",
+      "crumb": "Products",
+      "structuredData": [
+        "organization",
+        "breadcrumbs"
+      ]
+    },
+    "/products/vaptpal": {
+      "title": "VaptPal: Vulnerability Prioritisation Tool | XecureOne",
+      "description": "VaptPal imports Nessus, OpenVAS, Burp, ZAP and Trivy results, merges duplicates and ranks findings by CISA KEV and EPSS into a fix-this-week list. Early access.",
+      "module": "./Pages/Products/VaptPal.jsx",
+      "crumb": "VaptPal",
+      "parent": "/products",
+      "faq": "faq-vaptpal",
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "software",
+        "faq"
+      ]
+    },
+    "/products/compliancepal": {
+      "title": "CompliancePal: ISO 27001 & SOC 2 Readiness (Coming Soon)",
+      "description": "CompliancePal will track ISO 27001, SOC 2 and DPDP Act controls and evidence next to the findings VaptPal ranks. Coming soon: get notified at launch.",
+      "module": "./Pages/Products/CompliancePal.jsx",
+      "crumb": "CompliancePal",
+      "parent": "/products",
+      "structuredData": [
+        "organization",
+        "breadcrumbs"
+      ]
+    },
+    "/services": {
+      "title": "Security Services: VAPT, Compliance & Training | XecureOne",
+      "description": "VAPT, compliance readiness and hands-on training from certified testers in India. Every VAPT report is ranked by VaptPal, so you know what to fix first.",
+      "module": "./Pages/Services/ServicesHub.jsx",
+      "crumb": "Services",
+      "structuredData": [
+        "organization",
+        "breadcrumbs"
+      ]
+    },
+    "/services/vapt": {
+      "title": "VAPT Services in India: Penetration Testing | XecureOne",
+      "description": "Web, mobile, API, network and cloud penetration testing by CEH and OSCP certified testers. Report within 24 hours of testing, ranked by VaptPal, free retest.",
+      "module": "./Pages/Services/Vapt.jsx",
+      "crumb": "VAPT",
+      "parent": "/services",
+      "service": {
+        "name": "VAPT (vulnerability assessment and penetration testing)",
+        "serviceType": "Penetration testing",
+        "description": "Manual web, mobile, API, network and cloud penetration testing against OWASP Top 10, OWASP API Security Top 10, OWASP MASVS and CIS benchmarks, with every finding ranked by VaptPal and a free retest."
+      },
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
+    },
+    "/services/compliance-readiness": {
+      "title": "Compliance Readiness: VAPT for ISO 27001, SOC 2 | XecureOne",
+      "description": "The technical testing and evidence your ISO 27001, SOC 2, DPDP or RBI/SEBI vendor audit asks for: findings mapped to controls, fixes tracked, retest report.",
+      "module": "./Pages/Services/ComplianceReadiness.jsx",
+      "crumb": "Compliance Readiness",
+      "parent": "/services",
+      "service": {
+        "name": "Compliance readiness",
+        "serviceType": "Compliance readiness assessment",
+        "description": "Technical testing and evidence for ISO 27001, SOC 2, the DPDP Act 2023 and RBI/SEBI vendor requirements: findings mapped to controls, fixes tracked and a retest report."
+      },
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
+    },
+    "/training": {
+      "title": "Cybersecurity Workshops for Colleges & Teams | XecureOne",
+      "description": "Hands-on ethical hacking workshops for engineering colleges and secure-coding training for developers. 600+ students trained with 9 partner colleges.",
+      "module": "./Pages/Training.jsx",
+      "crumb": "Labs & Training",
+      "service": {
+        "name": "Labs & Training",
+        "serviceType": "Cybersecurity training",
+        "description": "Hands-on ethical hacking workshops for engineering and polytechnic colleges, bug bounty bootcamps, secure-coding training for developers and faculty development programmes."
+      },
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
+    },
     "/about": {
-      "title": "About XecureOne | Cybersecurity company in India",
-      "description": "Who we are at XecureOne: certified security testers helping businesses protect their data, meet compliance requirements and grow safely.",
-      "module": "./Pages/AboutPage.jsx"
+      "title": "About XecureOne | Cybersecurity Product Company, India",
+      "description": "XecureOne builds security tools that show what to fix first, starting with VaptPal, and runs VAPT, compliance readiness and training with the same tools.",
+      "module": "./Pages/About.jsx",
+      "crumb": "About",
+      "structuredData": [
+        "organization",
+        "breadcrumbs"
+      ]
     },
     "/contact": {
-      "title": "Contact XecureOne | Book a free security consultation",
-      "description": "Talk to XecureOne about penetration testing, compliance or security training. Send us a message or book a free consultation.",
-      "module": "./Pages/ContactPageFinal.jsx"
+      "title": "Contact XecureOne | Book a Free Security Consultation",
+      "description": "Book a free 30-minute consultation or send XecureOne a message about VAPT, compliance readiness, training or VaptPal. Offices in Coimbatore and Bengaluru.",
+      "module": "./Pages/Contact.jsx",
+      "crumb": "Contact",
+      "structuredData": [
+        "organization",
+        "breadcrumbs"
+      ]
     },
-    "/PenTesting": {
-      "title": "Penetration Testing (VAPT) | XecureOne",
-      "description": "Web, mobile, API, network and wireless penetration testing by certified testers (CEH, OSCP), with clear reports and fix guidance.",
-      "module": "./Pages/Services/PenetrationTesting.jsx"
+    "/vapt-services-coimbatore": {
+      "title": "VAPT Services in Coimbatore | XecureOne",
+      "description": "VAPT and penetration testing in Coimbatore from XecureOne: office opening soon, three partner colleges in the city, on-site internal tests, report in 24 hours.",
+      "module": "./Pages/CityPage.jsx",
+      "crumb": "Coimbatore",
+      "parent": "/services/vapt",
+      "service": {
+        "name": "VAPT services in Coimbatore",
+        "serviceType": "Penetration testing",
+        "description": "Penetration testing and compliance readiness for companies in Coimbatore, Tamil Nadu, with on-site visits for internal network tests and walkthroughs."
+      },
+      "areaServed": "Coimbatore",
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
     },
-    "/SecureCodeReview": {
-      "title": "Secure Code Review | XecureOne",
-      "description": "Manual and automated review of your application code for OWASP Top 10 flaws and beyond, with practical fixes your developers can apply.",
-      "module": "./Pages/Services/SecureCodeReview.jsx"
+    "/vapt-services-bengaluru": {
+      "title": "VAPT Services in Bengaluru | XecureOne",
+      "description": "VAPT and penetration testing in Bengaluru from XecureOne: office opening soon, on-site internal tests, audit-ready reports ranked by VaptPal, free retest.",
+      "module": "./Pages/CityPage.jsx",
+      "crumb": "Bengaluru",
+      "parent": "/services/vapt",
+      "service": {
+        "name": "VAPT services in Bengaluru",
+        "serviceType": "Penetration testing",
+        "description": "Penetration testing and compliance readiness for companies in Bengaluru, Karnataka, with on-site visits for internal network tests and walkthroughs."
+      },
+      "areaServed": "Bengaluru",
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
     },
-    "/CyberSecurityTraining": {
-      "title": "Cybersecurity Training | XecureOne",
-      "description": "Phishing simulations, awareness workshops and compliance training tailored to your team and your business risks.",
-      "module": "./Pages/Services/CyberSecurityTraining.jsx"
-    },
-    "/EndpointSecurity": {
-      "title": "Endpoint Security | XecureOne",
-      "description": "Protection for laptops, phones and servers: real-time threat detection, EDR, device control and encryption.",
-      "module": "./Pages/Services/Endpointsecurity.jsx"
-    },
-    "/NextGenerationFirewall": {
-      "title": "Next-Generation Firewall | XecureOne",
-      "description": "Next-generation firewall setup and management with intrusion prevention, application control and VPN support.",
-      "module": "./Pages/Services/NextGenFirewall.jsx"
-    },
-    "/EmailSecurity": {
-      "title": "Email Security | XecureOne",
-      "description": "Protection against phishing, spam and email-borne attacks, integrated with your existing email platform.",
-      "module": "./Pages/Services/EmailSecurityProactive.jsx"
-    },
-    "/MalwareAnalysis": {
-      "title": "Malware Analysis | XecureOne",
-      "description": "Identify, analyse and contain malicious software with signature, behavioural and sandbox analysis.",
-      "module": "./Pages/Services/MalwareAnalysis.jsx"
-    },
-    "/CyberLegelSupport": {
-      "title": "Cyber Legal Support | XecureOne",
-      "description": "Guidance on data privacy compliance, incident reporting and breach notification under Indian and international cyber law.",
-      "module": "./Pages/Services/CyberlegalSupport.jsx"
-    },
-    "/ThreatIntelligence": {
-      "title": "Threat Intelligence | XecureOne",
-      "description": "Threat intelligence that helps you anticipate attacker tactics and act before an incident.",
-      "module": "./Pages/Services/ThreatIntelligence.jsx"
+    "/vapt-services-kochi": {
+      "title": "VAPT Services in Kochi | XecureOne",
+      "description": "VAPT and penetration testing in Kochi and across Kerala from XecureOne: four partner colleges in Kerala, on-site internal tests, report in 24 hours.",
+      "module": "./Pages/CityPage.jsx",
+      "crumb": "Kochi",
+      "parent": "/services/vapt",
+      "service": {
+        "name": "VAPT services in Kochi",
+        "serviceType": "Penetration testing",
+        "description": "Penetration testing and compliance readiness for companies in Kochi, Kerala, with on-site visits for internal network tests and walkthroughs."
+      },
+      "areaServed": "Kochi",
+      "structuredData": [
+        "organization",
+        "breadcrumbs",
+        "service"
+      ]
     }
+  },
+  "redirects": {
+    "/PenTesting": "/services/vapt",
+    "/SecureCodeReview": "/services/vapt",
+    "/CyberSecurityTraining": "/training",
+    "/EndpointSecurity": "/services",
+    "/NextGenerationFirewall": "/services",
+    "/EmailSecurity": "/services",
+    "/MalwareAnalysis": "/services",
+    "/CyberLegelSupport": "/services",
+    "/ThreatIntelligence": "/services"
   },
   "notFound": {
     "title": "Page not found · XecureOne",
@@ -102,7 +227,8 @@
         "itemOffered": {
           "@type": "SoftwareApplication",
           "name": "VaptPal",
-          "applicationCategory": "SecurityApplication"
+          "applicationCategory": "SecurityApplication",
+          "url": "https://xecureone.com/products/vaptpal/"
         }
       }
     ],
